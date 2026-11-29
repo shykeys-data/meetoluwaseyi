@@ -10,7 +10,8 @@ const BOOK = 'https://drive.google.com/file/d/1MGE0tIrHogphMomjjWxtnbU8be1UBK72/
 
 export const PROFILE: Profile = {
   name: 'Oluwaseyi Oshunwusi',
-  headline: 'Full-stack developer, Web3 community and BD lead, and data analyst in Lagos, Nigeria. Building for the web since 2014.',
+  headline:
+    'Full-stack developer, Web3 community and BD lead, and data analyst in Lagos, Nigeria. Building for the web since 2014.',
   tagline: 'I grow communities, close partnerships, and turn data into decisions.',
   bio: 'I run the Africa community for a global crypto exchange, and before that I grew Gate.io’s Nigeria and Africa community. I’ve built websites since 2014, I analyse data in public, and I’m building Korrect Cars, a car marketplace for Lagos.',
   photo: { id: '/img/headshot.webp', alt: 'Oluwaseyi Oshunwusi smiling, in a white shirt' },
