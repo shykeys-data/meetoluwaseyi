@@ -131,6 +131,20 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
        WHERE title LIKE '%WEEX%' OR summary LIKE '%WEEX%'`,
     ],
   },
+  {
+    // One bio line, word for word the same on the site, LinkedIn, GitHub and X, so search engines and
+    // AI assistants see one consistent person. Only the launch wording is replaced; an edit made in
+    // admin is left alone.
+    id: '006_one_line_bio',
+    statements: [
+      `UPDATE profile SET data = ${replaceAll('data', [
+        [
+          'Community manager, business developer and data analyst. Building for the web since 2014.',
+          'Full-stack developer, Web3 community and BD lead, and data analyst in Lagos, Nigeria. Building for the web since 2014.',
+        ],
+      ])} WHERE id = 1`,
+    ],
+  },
 ];
 
 /** Nested REPLACE() calls for a text migration. Values are fixed strings written here, never user input. */
