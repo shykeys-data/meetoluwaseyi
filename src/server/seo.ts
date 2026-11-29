@@ -32,6 +32,7 @@ export const CONTENT_UPDATED = '2026-11-29';
 
 /** Dev.to profile, where the articles are republished with the site as the original. */
 const DEVTO = 'https://dev.to/oluwaseyi_oshunwusi_e168a';
+const KAGGLE = 'https://www.kaggle.com/oluwaseyioshunwusi';
 
 const ROLES = ['Full-Stack Developer', 'Web3 Community Manager', 'Web3 Business Developer', 'Data Analyst'];
 
@@ -63,7 +64,7 @@ function person(p: Profile, site: string) {
       'Power BI',
     ],
     knowsLanguage: p.languages.map((l) => l.name),
-    sameAs: [p.links.linkedin, p.links.github, p.links.x, p.links.telegram, DEVTO],
+    sameAs: [p.links.linkedin, p.links.github, p.links.x, p.links.telegram, DEVTO, KAGGLE],
   };
 }
 
@@ -387,6 +388,7 @@ export function llmsTxt(site: string, p: Profile, projects: PublicProject[]): st
     `- X: ${p.links.x}`,
     `- Telegram: ${p.links.telegram}`,
     `- Dev.to: ${DEVTO}`,
+    `- Kaggle: ${KAGGLE}`,
     '',
   ];
   return lines.join('\n');

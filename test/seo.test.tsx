@@ -68,6 +68,7 @@ describe('skill pages and articles', () => {
     expect(person.description).toMatch(/^Full-stack developer, .+ in Lagos, Nigeria\./);
     expect(person.description.length).toBeLessThanOrEqual(160);
     expect(person.sameAs).toContain('https://dev.to/oluwaseyi_oshunwusi_e168a');
+    expect(person.sameAs).toContain('https://www.kaggle.com/oluwaseyioshunwusi');
     const svc = home.jsonLd[1] as {
       founder: { '@id': string };
       hasOfferCatalog: { itemListElement: unknown[] };
