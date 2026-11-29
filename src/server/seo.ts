@@ -28,7 +28,10 @@ export const safeJson = (v: unknown) =>
     .replace(/\u2029/g, '\\u2029');
 
 /** Last content change, for the sitemap. Bump it when the pages' copy changes. */
-export const CONTENT_UPDATED = '2026-11-25';
+export const CONTENT_UPDATED = '2026-11-29';
+
+/** Dev.to profile, where the articles are republished with the site as the original. */
+const DEVTO = 'https://dev.to/oluwaseyi_oshunwusi_e168a';
 
 const ROLES = ['Full-Stack Developer', 'Web3 Community Manager', 'Web3 Business Developer', 'Data Analyst'];
 
@@ -60,7 +63,37 @@ function person(p: Profile, site: string) {
       'Power BI',
     ],
     knowsLanguage: p.languages.map((l) => l.name),
-    sameAs: [p.links.linkedin, p.links.github, p.links.x, p.links.telegram],
+    sameAs: [p.links.linkedin, p.links.github, p.links.x, p.links.telegram, DEVTO],
+  };
+}
+
+/** The business side of the same person: what search engines and AI answers show for "developer in Lagos" queries. */
+function professionalService(p: Profile, site: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${site}/#service`,
+    name: `${p.name}, web development and data analysis`,
+    description:
+      'Websites and web apps built and fixed with React, Node.js, Express and MySQL; data analysis and dashboards; Web3 community and business development.',
+    url: site,
+    image: site + p.photo.id,
+    email: p.links.email,
+    founder: ref(site),
+    address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
+    areaServed: [
+      { '@type': 'Country', name: 'Nigeria' },
+      { '@type': 'Place', name: 'Worldwide (remote)' },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Services',
+      itemListElement: SKILLS.map((d) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: d.name, url: site + d.path },
+      })),
+    },
+    sameAs: [p.links.linkedin, p.links.github, p.links.x],
   };
 }
 
@@ -159,6 +192,7 @@ export function headFor(page: PageData, site: string): Head {
           'Full-stack developer, Web3 community manager, crypto BD lead and data analyst in Lagos, Nigeria. I build for the web, grow communities and close partnerships.',
         jsonLd: [
           person(p, site),
+          professionalService(p, site),
           {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
@@ -336,6 +370,11 @@ export function llmsTxt(site: string, p: Profile, projects: PublicProject[]): st
     '## Articles',
     ...DOCS.filter((d) => d.kind === 'article').map((d) => `- [${d.h1}](${site}${d.path}): ${d.description}`),
     '',
+    '## Hire or contact',
+    '- Open to remote full-stack roles and freelance projects. Replies within 5 working days.',
+    `- [Download CV (PDF)](${site}/cv)`,
+    `- [Contact form](${site}/contact) or ${p.links.email}`,
+    '',
     '## Pages',
     `- [Work](${site}/work)`,
     `- [About](${site}/about)`,
@@ -347,6 +386,7 @@ export function llmsTxt(site: string, p: Profile, projects: PublicProject[]): st
     `- GitHub: ${p.links.github}`,
     `- X: ${p.links.x}`,
     `- Telegram: ${p.links.telegram}`,
+    `- Dev.to: ${DEVTO}`,
     '',
   ];
   return lines.join('\n');

@@ -60,6 +60,22 @@ describe('skill pages and articles', () => {
     expect(home.description.length).toBeLessThanOrEqual(160);
   });
 
+  it('describes the business for AI answers: one bio line, a ProfessionalService and the profiles', () => {
+    const home = headFor({ ...page(SKILLS[0]!), route: 'home', path: '/' }, SITE);
+    const types = home.jsonLd.map((n) => (n as { '@type': string })['@type']);
+    expect(types).toEqual(['Person', 'ProfessionalService', 'WebSite']);
+    const person = home.jsonLd[0] as { description: string; sameAs: string[] };
+    expect(person.description).toMatch(/^Full-stack developer, .+ in Lagos, Nigeria\./);
+    expect(person.description.length).toBeLessThanOrEqual(160);
+    expect(person.sameAs).toContain('https://dev.to/oluwaseyi_oshunwusi_e168a');
+    const svc = home.jsonLd[1] as {
+      founder: { '@id': string };
+      hasOfferCatalog: { itemListElement: unknown[] };
+    };
+    expect(svc.founder['@id']).toBe(`${SITE}/#person`);
+    expect(svc.hasOfferCatalog.itemListElement).toHaveLength(4);
+  });
+
   it('dates every sitemap entry', () => {
     const xml = sitemapXml(SITE, []);
     expect(xml.match(/<url>/g)!.length).toBe(6 + DOCS.length);

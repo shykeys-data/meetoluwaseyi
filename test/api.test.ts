@@ -195,6 +195,8 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
     expect(map).toContain('/writing/growing-a-crypto-community-in-africa</loc>');
     const llms = await (await fetch(`${base}/llms.txt`)).text();
     expect(llms).toContain('/web3-business-development');
+    expect(llms).toContain('/cv)');
+    expect(llms).toContain('Open to remote full-stack roles');
   });
 
   it('on the live site, sends the plain domain to www permanently, keeping the path', async () => {
