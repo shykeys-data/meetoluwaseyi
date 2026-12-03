@@ -99,18 +99,25 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
     expect((await missing.json()).error.code).toBe('not_found');
   });
 
-  it('plays the intro first on a first visit, then lands on playful', async () => {
+  it('lands a first visit on the serious view with no intro; the intro belongs to playful', async () => {
     const first = await (await fetch(`${base}/`, { headers: browserUA })).text();
     expect(first).toContain('data-route="home"');
-    expect(first).toContain('data-mode="playful"');
-    expect(first).toContain('data-intro="true"');
-    const back = await (await fetch(`${base}/`, { headers: { ...browserUA, cookie: 'mo_seen=1' } })).text();
+    expect(first).toContain('data-mode="serious"');
+    expect(first).toContain('data-intro="false"');
+    const playful = { ...browserUA, cookie: 'mo_mode=playful' };
+    const firstPlayful = await (await fetch(`${base}/`, { headers: playful })).text();
+    expect(firstPlayful).toContain('data-mode="playful"');
+    expect(firstPlayful).toContain('data-intro="true"');
+    const back = await (
+      await fetch(`${base}/`, { headers: { ...browserUA, cookie: 'mo_mode=playful; mo_seen=1' } })
+    ).text();
     expect(back).toContain('data-intro="false"');
     expect(back).toContain('data-mode="playful"');
     const bot = await (await fetch(`${base}/`, { headers: { 'user-agent': 'Googlebot/2.1' } })).text();
+    expect(bot).toContain('data-mode="serious"');
     expect(bot).toContain('data-intro="false"');
     const forced = await (
-      await fetch(`${base}/?intro=1`, { headers: { ...browserUA, cookie: 'mo_seen=1' } })
+      await fetch(`${base}/?intro=1`, { headers: { ...browserUA, cookie: 'mo_mode=playful; mo_seen=1' } })
     ).text();
     expect(forced).toContain('data-intro="true"');
   });

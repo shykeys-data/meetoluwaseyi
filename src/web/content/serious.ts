@@ -30,7 +30,7 @@ export const PILLARS = [
     c: AMBER,
     bg: 'linear-gradient(160deg,rgba(245,165,36,.14) 0%,rgba(16,19,25,.25) 60%)',
     b: 'Products that ship. I rebuilt Korrect Cars from WordPress into Node.js, Express 5, React and MySQL, and every push runs TypeScript checks, 88 API tests, Playwright browser tests and a Docker start-up test. Plus a free moderation bot that replaced paid tools.',
-    tags: ['WordPress', 'MERN', 'Bots']
+    tags: ['WordPress', 'MERN', 'Bots'],
   },
   {
     n: 'ii',
@@ -38,7 +38,7 @@ export const PILLARS = [
     c: AMBER,
     bg: 'linear-gradient(160deg,rgba(245,165,36,.14) 0%,rgba(16,19,25,.25) 60%)',
     b: 'Members who trade, not just lurk. At a global exchange: zero to 25,000+ in under a year, with 7,000+ activated through live classes. Gate.io: 20,000+ members, 30+ X Spaces and Nigeria’s first Gate.io meetup.',
-    tags: ['Growth', 'Education', 'AMAs']
+    tags: ['Growth', 'Education', 'AMAs'],
   },
   {
     n: 'iii',
@@ -46,7 +46,7 @@ export const PILLARS = [
     c: AMBER,
     bg: 'linear-gradient(160deg,rgba(245,165,36,.11) 0%,rgba(16,19,25,.25) 60%)',
     b: 'Doors opened in Africa. I helped launch Gate.io P2P for Nigeria, built campus programmes with LASU and Yabatech, and run KOL partnerships for a global exchange. Plus dealer and financier deals for Korrect Cars.',
-    tags: ['KOLs', 'P2P launch', 'Campus']
+    tags: ['KOLs', 'P2P launch', 'Campus'],
   },
   {
     n: 'iv',
@@ -54,7 +54,7 @@ export const PILLARS = [
     c: GREEN,
     bg: 'linear-gradient(160deg,rgba(61,220,151,.13) 0%,rgba(16,19,25,.25) 60%)',
     b: 'Decisions backed by numbers. Eight IBM data certificates and analysis I test before I publish, from 99,441 e-commerce orders to five African economies.',
-    tags: ['Python', 'SQL', 'Power BI']
+    tags: ['Python', 'SQL', 'Power BI'],
   },
 ];
 

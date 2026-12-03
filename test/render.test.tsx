@@ -59,10 +59,21 @@ describe('server-rendered pages escape stored content', () => {
 
 /** Search engines read the server HTML before any script runs, so it must hold the real words and numbers. */
 describe('the home page server HTML is readable without JavaScript', () => {
-  const projects = PROJECTS.map((p) => ({ ...p, cover: null, caseStudy: null })) as unknown as PublicProject[];
+  const projects = PROJECTS.map((p) => ({
+    ...p,
+    cover: null,
+    caseStudy: null,
+  })) as unknown as PublicProject[];
   for (const mode of ['playful', 'serious'] as const) {
     const html = () =>
-      render({ route: 'home', path: '/', mode, intro: false, profile: PROFILE, projects } as unknown as PageData);
+      render({
+        route: 'home',
+        path: '/',
+        mode,
+        intro: false,
+        profile: PROFILE,
+        projects,
+      } as unknown as PageData);
     it(`has the full name as plain text inside the h1 (${mode})`, () => {
       const h1 = html().match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]!;
       expect(h1).toMatch(/<span class="sr-only">[^<]*Oluwaseyi Oshunwusi<\/span>/);
