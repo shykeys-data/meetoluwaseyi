@@ -54,7 +54,10 @@ test.describe('first visit: intro first, then the playful home', () => {
   });
 
   test('a brand-new visitor lands on the serious view, with no intro', async ({ browser }) => {
-    const ctx = await browser.newContext({ baseURL: 'http://localhost:3200' });
+    const ctx = await browser.newContext({
+      baseURL: 'http://localhost:3200',
+      storageState: { cookies: [], origins: [] },
+    });
     const page = await ctx.newPage();
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'serious');
