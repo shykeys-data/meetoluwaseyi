@@ -53,6 +53,19 @@ test.describe('first visit: intro first, then the playful home', () => {
     await expect(intro(page)).toHaveCount(0);
   });
 
+  test('a brand-new visitor lands on the serious view, with no intro', async ({ browser }) => {
+    const ctx = await browser.newContext({
+      baseURL: 'http://localhost:3200',
+      storageState: { cookies: [], origins: [] },
+    });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'serious');
+    await expect(intro(page)).toHaveCount(0);
+    await expect(page.locator('h1')).toContainText('Oluwaseyi Oshunwusi');
+    await ctx.close();
+  });
+
   test('without JavaScript the homepage shows straight away @phone', async ({ browser }) => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();

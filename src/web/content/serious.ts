@@ -3,6 +3,7 @@ const AMBER = '#F5A524';
 const GREEN = '#3DDC97';
 
 export const WORDS: string[] = [
+  'build production web apps.',
   'turn members into traders.',
   'grow crypto communities.',
   'open doors across Africa.',
@@ -25,6 +26,14 @@ export const MANIFESTO =
 export const PILLARS = [
   {
     n: 'i',
+    t: 'Building',
+    c: AMBER,
+    bg: 'linear-gradient(160deg,rgba(245,165,36,.14) 0%,rgba(16,19,25,.25) 60%)',
+    b: 'Products that ship. I rebuilt Korrect Cars from WordPress into Node.js, Express 5, React and MySQL, and every push runs TypeScript checks, 88 API tests, Playwright browser tests and a Docker start-up test. Plus a free moderation bot that replaced paid tools.',
+    tags: ['WordPress', 'MERN', 'Bots'],
+  },
+  {
+    n: 'ii',
     t: 'Community',
     c: AMBER,
     bg: 'linear-gradient(160deg,rgba(245,165,36,.14) 0%,rgba(16,19,25,.25) 60%)',
@@ -32,7 +41,7 @@ export const PILLARS = [
     tags: ['Growth', 'Education', 'AMAs'],
   },
   {
-    n: 'ii',
+    n: 'iii',
     t: 'Business Development',
     c: AMBER,
     bg: 'linear-gradient(160deg,rgba(245,165,36,.11) 0%,rgba(16,19,25,.25) 60%)',
@@ -40,20 +49,12 @@ export const PILLARS = [
     tags: ['KOLs', 'P2P launch', 'Campus'],
   },
   {
-    n: 'iii',
+    n: 'iv',
     t: 'Data & BI',
     c: GREEN,
     bg: 'linear-gradient(160deg,rgba(61,220,151,.13) 0%,rgba(16,19,25,.25) 60%)',
     b: 'Decisions backed by numbers. Eight IBM data certificates and analysis I test before I publish, from 99,441 e-commerce orders to five African economies.',
     tags: ['Python', 'SQL', 'Power BI'],
-  },
-  {
-    n: 'iv',
-    t: 'Building',
-    c: AMBER,
-    bg: 'linear-gradient(160deg,rgba(245,165,36,.14) 0%,rgba(16,19,25,.25) 60%)',
-    b: 'Products that ship. Building for the web since 2014: a live car marketplace, a free moderation bot that replaced paid tools, and a BDC rate platform in progress.',
-    tags: ['WordPress', 'MERN', 'Bots'],
   },
 ];
 

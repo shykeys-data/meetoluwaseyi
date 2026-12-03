@@ -34,7 +34,7 @@ export const CONTENT_UPDATED = '2026-11-29';
 const DEVTO = 'https://dev.to/oluwaseyi_oshunwusi_e168a';
 const KAGGLE = 'https://www.kaggle.com/oluwaseyioshunwusi';
 
-const ROLES = ['Full-Stack Developer', 'Web3 Community Manager', 'Web3 Business Developer', 'Data Analyst'];
+const ROLES = ['Full-Stack Software Engineer', 'Web3 Ecosystem & Community Lead', 'Data Analyst'];
 
 /** One Person node, referenced by @id from every other node, so search engines tie the pages to one name. */
 function person(p: Profile, site: string) {
@@ -43,6 +43,7 @@ function person(p: Profile, site: string) {
     '@type': 'Person',
     '@id': `${site}/#person`,
     name: p.name,
+    alternateName: 'shykeys-data',
     givenName: 'Oluwaseyi',
     familyName: 'Oshunwusi',
     url: site,
@@ -54,8 +55,11 @@ function person(p: Profile, site: string) {
       'Full-stack web development',
       'React',
       'Node.js',
+      'TypeScript',
       'Express',
       'MySQL',
+      'Playwright',
+      'Docker',
       'Web3 community management',
       'Crypto business development',
       'Data analysis',
@@ -188,9 +192,9 @@ export function headFor(page: PageData, site: string): Head {
       return {
         ...base,
         canonical: site + '/',
-        title: `${p.name} | Full-Stack Developer & Web3 Lead, Lagos`,
+        title: `${p.name} | Full-Stack Engineer, Web3 Lead & Data Analyst`,
         description:
-          'Full-stack developer, Web3 community manager, crypto BD lead and data analyst in Lagos, Nigeria. I build for the web, grow communities and close partnerships.',
+          'Full-stack engineer (React, Node.js, TypeScript), Web3 growth lead and data analyst in Lagos. Built Korrect Cars; grew crypto communities to 45,000+ members.',
         jsonLd: [
           person(p, site),
           professionalService(p, site),

@@ -56,7 +56,7 @@ describe('skill pages and articles', () => {
 
   it('puts the full name and the developer role in the home title', () => {
     const home = headFor({ ...page(SKILLS[0]!), route: 'home', path: '/' }, SITE);
-    expect(home.title).toMatch(/^Oluwaseyi Oshunwusi \| Full-Stack Developer/);
+    expect(home.title).toMatch(/^Oluwaseyi Oshunwusi \| Full-Stack Engineer/);
     expect(home.description.length).toBeLessThanOrEqual(160);
   });
 
