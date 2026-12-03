@@ -59,10 +59,10 @@ export class SeriousHome extends Component<Props, any> {
       acc: 0,
       day: null,
       today: 0,
-      n1: 0,
-      n2: 0,
-      n3: 0,
-      n4: 0,
+      n1: 99,
+      n2: 25,
+      n3: 7,
+      n4: 12,
       fine: false,
       hot: false,
       moved: false,
@@ -186,6 +186,11 @@ export class SeriousHome extends Component<Props, any> {
       };
       this.raf2 = win.requestAnimationFrame(step);
     };
+    // The page is rendered with the final numbers, so search engines and no-JS readers see them.
+    // Only when the section starts below the fold are they reset to 0 and counted up on scroll.
+    const top = this.stats?.getBoundingClientRect().top ?? 0;
+    if (this.reduce || !win.IntersectionObserver || top < win.innerHeight) this.counted = true;
+    else this.setState({ n1: 0, n2: 0, n3: 0, n4: 0 });
     if (win.IntersectionObserver && this.stats) {
       this.io2 = new win.IntersectionObserver(
         (es) => {

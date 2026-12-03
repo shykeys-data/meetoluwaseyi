@@ -73,9 +73,9 @@ export class PlayfulHome extends Component<Props, any> {
       burst: false,
       choice: null,
       typing: false,
-      n1: 0,
-      n2: 0,
-      n3: 0,
+      n1: 99,
+      n2: 25,
+      n3: 12,
       menu: false,
       rvOn: false,
       chatEmail: '',
@@ -466,6 +466,11 @@ export class PlayfulHome extends Component<Props, any> {
       };
       this.raf2 = win.requestAnimationFrame(step);
     };
+    // The page is rendered with the final numbers, so search engines and no-JS readers see them.
+    // Only when the section starts below the fold are they reset to 0 and counted up on scroll.
+    const top = this.stats?.getBoundingClientRect().top ?? 0;
+    if (this.reduce || !win.IntersectionObserver || top < win.innerHeight) this.counted = true;
+    else this.setState({ n1: 0, n2: 0, n3: 0 });
     if (win.IntersectionObserver && this.stats) {
       this.io2 = new win.IntersectionObserver(
         (es) => {
