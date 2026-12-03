@@ -144,6 +144,15 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
         ],
       ])} WHERE id = 1`,
     ],
+  }  {
+    // Recruiters scan project cards for the stack and the testing behind it. Only the launch list is
+    // replaced, so a stack edited in admin is left alone.
+    id: '007_korrect_cars_stack',
+    statements: [
+      `UPDATE projects
+         SET stack = JSON_ARRAY('Node.js', 'Express 5', 'React', 'TypeScript', 'MySQL', 'Docker', 'Playwright', '88 API tests')
+       WHERE slug = 'korrect-cars' AND JSON_LENGTH(stack) = 3`,
+    ],
   },
 ];
 

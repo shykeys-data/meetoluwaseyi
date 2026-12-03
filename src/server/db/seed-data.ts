@@ -337,7 +337,7 @@ export const PROJECTS: Seed[] = [
       'A car marketplace built for Lagos buyers: inspected cars, Pay Small Small over 6 to 48 months, and car-for-car swaps. Live at korrectcars.com.',
     cover: null,
     mark: 'Buy. Sell. Swap.',
-    stack: ['Node.js', 'React', 'MySQL'],
+    stack: ['Node.js', 'Express 5', 'React', 'TypeScript', 'MySQL', 'Docker', 'Playwright', '88 API tests'],
     links: { live: 'https://www.korrectcars.com', repo: 'https://github.com/shykeys-data/korrectcars-app' },
     featured: true,
     sortOrder: 20,

@@ -83,11 +83,15 @@ export function pagesRouter(ctx: Ctx, renderer: DocumentRenderer): express.Route
     const [profile, projects] = await Promise.all([getProfile(ctx.db), listPublishedProjects(ctx.db)]);
     if (!profile) throw new HttpError(503, 'not_ready', 'Content is not loaded yet. Run the seed.');
     const cookies = readCookies(req);
-    const mode: Mode = parseMode(cookies[COOKIES.mode]) ?? 'playful';
+    const mode: Mode = parseMode(cookies[COOKIES.mode]) ?? 'serious';
     const forced = req.query.intro === '1';
-    // The intro plays once, on the home page, for people. Bots and link previews get the content straight away.
+    // New visitors and search engines land on the serious (recruiter) view. The intro belongs to the playful
+    // view: it plays once, on the home page, for people who chose playful. Bots get the content straight away.
     const intro =
-      route === 'home' && !isBot(req.get('user-agent')) && (forced || cookies[COOKIES.seen] !== '1');
+      route === 'home' &&
+      mode === 'playful' &&
+      !isBot(req.get('user-agent')) &&
+      (forced || cookies[COOKIES.seen] !== '1');
     return {
       route,
       path: req.path,
