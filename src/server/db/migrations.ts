@@ -144,7 +144,8 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
         ],
       ])} WHERE id = 1`,
     ],
-  }  {
+  },
+  {
     // Recruiters scan project cards for the stack and the testing behind it. Only the launch list is
     // replaced, so a stack edited in admin is left alone.
     id: '007_korrect_cars_stack',
