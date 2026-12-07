@@ -91,7 +91,10 @@ React, TypeScript, Node.js, Express, MySQL, MongoDB, Vite, Playwright for browse
       label: 'Send me your brief',
     },
     related: [
-      { href: '/writing/rebuilding-korrect-cars-wordpress-to-node', label: 'Case study: rebuilding Korrect Cars' },
+      {
+        href: '/writing/rebuilding-korrect-cars-wordpress-to-node',
+        label: 'Case study: rebuilding Korrect Cars',
+      },
       { href: '/web3-community-manager', label: 'Web3 community management' },
       { href: '/data-analyst', label: 'Data analysis and dashboards' },
     ],
