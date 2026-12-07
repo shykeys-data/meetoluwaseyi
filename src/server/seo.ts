@@ -1,5 +1,5 @@
 import type { Doc, PageData } from '../shared/page.ts';
-import { DOCS, SKILLS } from './content/docs.ts';
+import { ARTICLES, DOCS, SKILLS } from './content/docs.ts';
 import type { Profile, PublicProject } from '../shared/schemas.ts';
 
 export interface Head {
@@ -153,6 +153,21 @@ function blogPosting(d: Doc, site: string, image: string) {
 /** "Title | Oluwaseyi" when it fits in a search result, else the title alone. */
 const withName = (t: string) => (t.length <= 50 ? `${t} | Oluwaseyi` : t);
 
+/** A hub page (Work, Writing) and the items it lists, so search engines see what the page collects. */
+function collectionPage(site: string, path: string, name: string, items: { name: string; url: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    url: site + path,
+    author: ref(site),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: it.url })),
+    },
+  };
+}
+
 function crumbs(site: string, items: [string, string][]) {
   return {
     '@context': 'https://schema.org',
@@ -181,7 +196,6 @@ function creativeWork(pr: PublicProject, p: Profile, site: string) {
 
 export function headFor(page: PageData, site: string): Head {
   const p = page.profile;
-  const first = p.name.split(' ')[0] ?? p.name;
   const base = {
     canonical: site + (page.path === '/' ? '/' : page.path),
     ogImage: `${site}/og/default.png`,
@@ -211,10 +225,19 @@ export function headFor(page: PageData, site: string): Head {
     case 'work':
       return {
         ...base,
-        title: `Work · ${p.name}`,
+        title: `Projects: Korrect Cars, Olist BI, Web3 | ${p.name}`,
         description:
-          'Communities grown, a car marketplace built, and data analysed in public. Every project, with links to the code and the live work.',
-        jsonLd: [],
+          'Projects by Oluwaseyi Oshunwusi: the Korrect Cars marketplace (Node.js, React, MySQL), Olist e-commerce BI in Python, and crypto communities grown to 45,000+.',
+        jsonLd: [
+          collectionPage(site, '/work', `Projects by ${p.name}`, page.projects.map((pr) => ({
+            name: pr.title,
+            url: pr.caseStudy ? `${site}/work/${pr.slug}` : (pr.links.live ?? `${site}/work`),
+          }))),
+          crumbs(site, [
+            ['Home', '/'],
+            ['Work', '/work'],
+          ]),
+        ],
       };
     case 'project': {
       const pr = page.project;
@@ -236,24 +259,52 @@ export function headFor(page: PageData, site: string): Head {
     case 'about':
       return {
         ...base,
-        title: `About · ${p.name}`,
+        title: `About ${p.name}: Engineer, Web3 Lead, Analyst`,
         description: `Twelve years on the web: ${p.headline}`.slice(0, 160),
-        jsonLd: [person(p, site)],
+        jsonLd: [
+          person(p, site),
+          crumbs(site, [
+            ['Home', '/'],
+            ['About', '/about'],
+          ]),
+        ],
       };
     case 'writing':
       return {
         ...base,
-        title: `Writing · ${p.name}`,
+        title: `Articles: React, Data & Crypto Growth | ${p.name}`,
         description:
           'Articles on full-stack development, crypto communities, business development in Nigeria and data analysis, plus the Olist BI series built in public.',
-        jsonLd: [],
+        jsonLd: [
+          collectionPage(site, '/writing', `Articles by ${p.name}`, ARTICLES.map((a) => ({
+            name: a.title,
+            url: site + a.path,
+          }))),
+          crumbs(site, [
+            ['Home', '/'],
+            ['Writing', '/writing'],
+          ]),
+        ],
       };
     case 'contact':
       return {
         ...base,
-        title: `Contact · ${p.name}`,
-        description: `Partnerships, hiring, collaborations or just hello. ${first} reads every message.`,
-        jsonLd: [],
+        title: `Hire ${p.name}: Web Dev, Data & Web3 Projects`,
+        description:
+          'Hire a full-stack engineer, data analyst or Web3 growth lead in Lagos. Tell me about your project or role and I reply within 5 working days.',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: `Contact ${p.name}`,
+            url: `${site}/contact`,
+            about: ref(site),
+          },
+          crumbs(site, [
+            ['Home', '/'],
+            ['Contact', '/contact'],
+          ]),
+        ],
       };
     case 'thanks':
       return {

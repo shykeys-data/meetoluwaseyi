@@ -138,3 +138,29 @@ describe('analytics', () => {
     expect(s).toContain("'pointerdown','keydown','scroll','touchstart'");
   });
 });
+
+describe('hub pages carry search words and structured data', () => {
+  const hub = (route: 'work' | 'writing' | 'contact' | 'about', path: string) =>
+    headFor({ ...page(SKILLS[0]!), route, path, doc: undefined }, SITE);
+  it('gives Work, Writing, Contact and About keyword titles within 60 characters', () => {
+    for (const [route, path, word] of [
+      ['work', '/work', 'Projects'],
+      ['writing', '/writing', 'Articles'],
+      ['contact', '/contact', 'Hire'],
+      ['about', '/about', 'About'],
+    ] as const) {
+      const h = hub(route, path);
+      expect(h.title).toContain(word);
+      expect(h.title).toContain('Oluwaseyi Oshunwusi');
+      expect(h.title.length).toBeLessThanOrEqual(60);
+      expect(h.description.length).toBeGreaterThanOrEqual(120);
+      expect(h.description.length).toBeLessThanOrEqual(160);
+    }
+  });
+  it('lists the articles on Writing and marks Contact as a ContactPage', () => {
+    const w = hub('writing', '/writing').jsonLd[0] as { '@type': string; mainEntity: { itemListElement: unknown[] } };
+    expect(w['@type']).toBe('CollectionPage');
+    expect(w.mainEntity.itemListElement.length).toBeGreaterThanOrEqual(4);
+    expect((hub('contact', '/contact').jsonLd[0] as { '@type': string })['@type']).toBe('ContactPage');
+  });
+});
