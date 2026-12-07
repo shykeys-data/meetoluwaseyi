@@ -5,6 +5,8 @@
  */
 import type { Doc } from '../../shared/page.ts';
 
+/** The Korrect Cars case study goes live on 8 Dec 2026. */
+const CASE_DATE = '2026-12-08';
 const DATE = '2026-11-25';
 const OLIST = 'https://olist-bi-shykeys.streamlit.app';
 const OLIST_CODE = 'https://github.com/shykeys-data/olist-ecommerce-bi';
@@ -89,6 +91,10 @@ React, TypeScript, Node.js, Express, MySQL, MongoDB, Vite, Playwright for browse
       label: 'Send me your brief',
     },
     related: [
+      {
+        href: '/writing/rebuilding-korrect-cars-wordpress-to-node',
+        label: 'Case study: rebuilding Korrect Cars',
+      },
       { href: '/web3-community-manager', label: 'Web3 community management' },
       { href: '/data-analyst', label: 'Data analysis and dashboards' },
     ],
@@ -340,6 +346,76 @@ Python (pandas, NumPy, SciPy, Plotly), SQL, Power BI, Streamlit, Jupyter and Goo
 ];
 
 export const ARTICLES: Doc[] = [
+  {
+    kind: 'article',
+    slug: 'rebuilding-korrect-cars-wordpress-to-node',
+    path: '/writing/rebuilding-korrect-cars-wordpress-to-node',
+    name: 'Rebuilding Korrect Cars: WordPress to Node.js',
+    title: 'Rebuilding a Car Marketplace: WordPress to Node.js and React',
+    description:
+      'Case study: how I rebuilt korrectcars.com, a Lagos car marketplace, from WordPress into Node.js, Express 5, React and MySQL, with 88 API tests on every push.',
+    eyebrow: 'Case study · Full-stack development',
+    h1: 'Rebuilding Korrect Cars: from WordPress to Node.js, React and MySQL',
+    published: CASE_DATE,
+    updated: CASE_DATE,
+    body: `Korrect Cars is a car marketplace for Lagos. Buyers pay cash, spread the cost with **Pay Small Small** instalments through credit partners, or swap their car with another owner. Korrect Cars and verified partner dealers list on the same site. I rebuilt it from WordPress into a custom Node.js, Express, React and MySQL app, and I run it in production at [korrectcars.com](https://www.korrectcars.com). Uwem designed the UI and UX; I wrote the code.
+
+This is what the business needed, the decisions that shaped the build, and how every release gets tested before buyers see it.
+
+## What the business needed
+
+- **Three ways to buy on one listing:** cash, Pay Small Small (a 40% minimum deposit over 6 to 48 months) and Korrect Swap, owner to owner, with Korrect Cars in the middle.
+- **Partner dealers with their own accounts,** each with owner, manager and lister roles, who must never see or edit another dealer's cars.
+- **One live listing per car,** so two sellers can't advertise the same vehicle.
+- **Pages Google and AI assistants can read,** with real prices and specs, on phones with slow data.
+- **A staff console** for cars, leads, seller checks and reported listings, behind a private address and two-step sign-in.
+
+## The stack
+
+| Layer | What I used |
+| --- | --- |
+| Pages | React 18, rendered to full HTML on the server first |
+| Server | Node.js and Express 5 |
+| Database | MySQL in production, Node's built-in SQLite in tests |
+| Checks | Zod on every API body, TypeScript checking over the server code |
+| Tests | 88 API tests, Playwright on a phone and a desktop screen, a Docker start-up test |
+| Hosting | DirectAdmin Node.js app behind Cloudflare |
+
+The cars, blog posts and pages came across from the old WordPress site, so nothing published before the rebuild was lost.
+
+## Five decisions that shaped the build
+
+1. **Seller data stays apart in one place.** Seller routes take the dealer account from the signed-in session, never from the request, and every query carries that account. One test signs in as a dealer and tries to read, edit and sell another dealer's car; each attempt has to return "not found".
+2. **One live listing per VIN.** A unique register sits under every listing. A second seller who tries to list a car that is already live gets a clear refusal.
+3. **One Pay Small Small formula.** The browser and the server share one rule, so car cards, car pages, search results and the AI summary file always show the same monthly figure, the total paid and the extra over the cash price.
+4. **Small database pools.** The host allows 8 connections per database user and can run several copies of the app. Each copy keeps 2 connections, retries "too many connections" twice, and closes cleanly on restart.
+5. **Type checks without a rewrite.** TypeScript checks the existing JavaScript on every push, so the live code stayed as it was while CI started catching type mistakes.
+
+## How every release is tested
+
+Every push runs TypeScript, 88 API tests, Playwright browser tests on a phone and a desktop screen, and a test that starts the app in Docker. The API tests run on SQLite, so they need no database server and finish in seconds. A change then goes to a private staging copy, and the live database is backed up before each update.
+
+The tests earn their keep. In November 2026 a scan of every page in the sitemap found that list pages could expose a partner dealer's phone number. List pages now carry only the Korrect Cars number, the WhatsApp button looks up a dealer's number when tapped, and a test stops that leak from coming back.
+
+## Built for search and AI search
+
+Every public page arrives as complete HTML with its own title, description and canonical link. Car pages carry \`Car\` structured data with price, year and engine; dealers carry \`AutoDealer\`; guides carry \`BlogPosting\`. An \`llms.txt\` file gives AI assistants a plain summary of the stock and the Pay Small Small rule, and IndexNow tells search engines about new and changed cars.
+
+For speed, the site serves its own fonts, loads analytics after the first view and sends right-sized WebP car photos.
+
+## What I'd tell a business thinking of leaving WordPress
+
+WordPress is fine for a brochure site. Once you need accounts, roles, payments logic or rules like "one listing per car", a custom app gives you control and tests you can trust. Ask your developer three things: can Google read every page without JavaScript, what stops one customer seeing another's data, and what runs before each release goes live?
+
+[Visit korrectcars.com](https://www.korrectcars.com) · [Code on GitHub](https://github.com/shykeys-data/korrectcars-app)`,
+    cta: {
+      title: 'Moving off WordPress, or building a marketplace?',
+      body: "Tell me what it needs to do and I'll send a plan and a quote within 5 working days.",
+      href: '/contact',
+      label: 'Send me your brief',
+    },
+    related: [{ href: '/full-stack-developer', label: 'See my full-stack work' }],
+  },
   {
     kind: 'article',
     slug: 'server-rendered-react-on-shared-hosting',
