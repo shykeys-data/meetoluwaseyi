@@ -73,7 +73,7 @@ s += [job('Community Manager (Africa)', 'Global crypto exchange', 'December 2024
     'Built a Telegram moderation bot in Python and Node.js that replaced paid tools; track community KPIs and present weekly reports to management.',
     'Host AMAs on X Spaces and Telegram; run KOL partnerships judged on trader sign-ups; sourced and onboarded a licensed Nigerian payments provider.',
     'Write community newsletters and produce campaign visuals for Telegram, X, Instagram and Facebook.']),
-      job('Co-Founder and Full-Stack Developer', 'Korrect Cars', 'October 2026 to present', [
+      job('Co-Founder and Lead Full-Stack Engineer', 'Korrect Cars', 'March 2025 to present', [
     'Co-founded a Nigerian car marketplace with three ways to buy: direct purchase, peer-to-peer swap and instalments.',
     'Lead product and engineering: development, database design, hosting, SEO and analytics.']),
       job('Web3 Community Manager / Business Developer', 'Gate.io', 'November 2021 to March 2024', [
