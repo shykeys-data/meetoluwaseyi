@@ -364,7 +364,7 @@ This is what the business needed, the decisions that shaped the build, and how e
 
 ## What the business needed
 
-- **Three ways to buy on one listing:** cash, Pay Small Small (a 40% minimum deposit over 6 to 48 months) and Korrect Swap, owner to owner, with Korrect Cars in the middle.
+- **Three ways to buy on one listing:** cash, Pay Small Small (a 40% minimum deposit, then 6 to 24 months for used cars and up to 48 months for newer cars) and Korrect Swap, owner to owner, with Korrect Cars in the middle.
 - **Partner dealers with their own accounts,** each with owner, manager and lister roles, who must never see or edit another dealer's cars.
 - **One live listing per car,** so two sellers can't advertise the same vehicle.
 - **Pages Google and AI assistants can read,** with real prices and specs, on phones with slow data.
@@ -394,8 +394,6 @@ The cars, blog posts and pages came across from the old WordPress site, so nothi
 ## How every release is tested
 
 Every push runs TypeScript, 88 API tests, Playwright browser tests on a phone and a desktop screen, and a test that starts the app in Docker. The API tests run on SQLite, so they need no database server and finish in seconds. A change then goes to a private staging copy, and the live database is backed up before each update.
-
-The tests earn their keep. In November 2026 a scan of every page in the sitemap found that list pages could expose a partner dealer's phone number. List pages now carry only the Korrect Cars number, the WhatsApp button looks up a dealer's number when tapped, and a test stops that leak from coming back.
 
 ## Built for search and AI search
 
