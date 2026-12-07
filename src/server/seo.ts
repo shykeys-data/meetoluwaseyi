@@ -163,7 +163,12 @@ function collectionPage(site: string, path: string, name: string, items: { name:
     author: ref(site),
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: it.url })),
+      itemListElement: items.map((it, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: it.name,
+        url: it.url,
+      })),
     },
   };
 }
@@ -229,10 +234,15 @@ export function headFor(page: PageData, site: string): Head {
         description:
           'Projects by Oluwaseyi Oshunwusi: the Korrect Cars marketplace (Node.js, React, MySQL), Olist e-commerce BI in Python, and crypto communities grown to 45,000+.',
         jsonLd: [
-          collectionPage(site, '/work', `Projects by ${p.name}`, page.projects.map((pr) => ({
-            name: pr.title,
-            url: pr.caseStudy ? `${site}/work/${pr.slug}` : (pr.links.live ?? `${site}/work`),
-          }))),
+          collectionPage(
+            site,
+            '/work',
+            `Projects by ${p.name}`,
+            page.projects.map((pr) => ({
+              name: pr.title,
+              url: pr.caseStudy ? `${site}/work/${pr.slug}` : (pr.links.live ?? `${site}/work`),
+            })),
+          ),
           crumbs(site, [
             ['Home', '/'],
             ['Work', '/work'],
@@ -276,10 +286,15 @@ export function headFor(page: PageData, site: string): Head {
         description:
           'Articles on full-stack development, crypto communities, business development in Nigeria and data analysis, plus the Olist BI series built in public.',
         jsonLd: [
-          collectionPage(site, '/writing', `Articles by ${p.name}`, ARTICLES.map((a) => ({
-            name: a.title,
-            url: site + a.path,
-          }))),
+          collectionPage(
+            site,
+            '/writing',
+            `Articles by ${p.name}`,
+            ARTICLES.map((a) => ({
+              name: a.title,
+              url: site + a.path,
+            })),
+          ),
           crumbs(site, [
             ['Home', '/'],
             ['Writing', '/writing'],

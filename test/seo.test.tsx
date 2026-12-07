@@ -158,7 +158,10 @@ describe('hub pages carry search words and structured data', () => {
     }
   });
   it('lists the articles on Writing and marks Contact as a ContactPage', () => {
-    const w = hub('writing', '/writing').jsonLd[0] as { '@type': string; mainEntity: { itemListElement: unknown[] } };
+    const w = hub('writing', '/writing').jsonLd[0] as {
+      '@type': string;
+      mainEntity: { itemListElement: unknown[] };
+    };
     expect(w['@type']).toBe('CollectionPage');
     expect(w.mainEntity.itemListElement.length).toBeGreaterThanOrEqual(4);
     expect((hub('contact', '/contact').jsonLd[0] as { '@type': string })['@type']).toBe('ContactPage');
