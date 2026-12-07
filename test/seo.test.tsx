@@ -15,7 +15,7 @@ const page = (doc: Doc, mode: 'playful' | 'serious' = 'serious') =>
 describe('skill pages and articles', () => {
   it('has four of each, with unique paths, short titles and descriptions', () => {
     expect(SKILLS).toHaveLength(4);
-    expect(ARTICLES).toHaveLength(4);
+    expect(ARTICLES).toHaveLength(5);
     expect(new Set(DOCS.map((d) => d.path)).size).toBe(8);
     for (const d of DOCS) {
       expect(d.title.length, d.title).toBeLessThanOrEqual(62);

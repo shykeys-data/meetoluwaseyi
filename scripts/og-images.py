@@ -18,6 +18,7 @@ PAGES = {
     'growing-a-crypto-community-in-africa': ('Growing a crypto community to 25,000+', 'The daily playbook'),
     'launching-a-crypto-exchange-in-nigeria': ('Launching a crypto exchange in Nigeria', 'Five business development lessons'),
     'late-deliveries-and-repeat-customers': ('What 99,441 orders showed', 'Late deliveries and repeat customers'),
+    'rebuilding-korrect-cars-wordpress-to-node': ('Rebuilding Korrect Cars', 'WordPress to Node.js, React & MySQL'),
 }
 
 
