@@ -182,3 +182,13 @@ test('404 page links home and to work, in both modes', async ({ page, context })
   await expect(page.locator('[data-theme]').first()).toHaveAttribute('data-theme', 'serious');
   await expect(page.getByRole('link', { name: 'See the work' })).toBeVisible();
 });
+
+test('Growth Without Reach: the article renders and its PDF downloads', async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/writing/growth-without-reach');
+  await expect(page.locator('h1')).toContainText('Growth Without Reach');
+  await expect(page.locator('table').first()).toBeVisible();
+  const pdf = await request.get('/growth-without-reach-second-edition.pdf');
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()['content-type']).toContain('application/pdf');
+});

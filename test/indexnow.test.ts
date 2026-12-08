@@ -71,3 +71,12 @@ describe('the CV shipped with the site', () => {
     expect(text).not.toMatch(/\+?234\s?\d{3}|0[789][01]\d{8}/);
   });
 });
+
+describe('the Growth Without Reach report shipped with the site', () => {
+  it('is a PDF under 1 MB with no employer name', () => {
+    const raw = readFileSync('public/growth-without-reach-second-edition.pdf');
+    expect(raw.subarray(0, 5).toString()).toBe('%PDF-');
+    expect(raw.length).toBeLessThan(1024 * 1024);
+    expect(raw.toString('latin1')).not.toMatch(/weex/i);
+  });
+});

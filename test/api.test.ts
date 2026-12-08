@@ -191,6 +191,7 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
       '/full-stack-developer',
       '/data-analyst',
       '/writing/late-deliveries-and-repeat-customers',
+      '/writing/growth-without-reach',
     ]) {
       const r = await fetch(base + path);
       expect(r.status).toBe(200);
@@ -200,6 +201,7 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
     const map = await (await fetch(`${base}/sitemap.xml`)).text();
     expect(map).toContain('/web3-community-manager</loc><lastmod>');
     expect(map).toContain('/writing/growing-a-crypto-community-in-africa</loc>');
+    expect(map).toContain('/writing/growth-without-reach</loc>');
     const llms = await (await fetch(`${base}/llms.txt`)).text();
     expect(llms).toContain('/web3-business-development');
     expect(llms).toContain('/cv)');
