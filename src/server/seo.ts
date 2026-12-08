@@ -28,7 +28,7 @@ export const safeJson = (v: unknown) =>
     .replace(/\u2029/g, '\\u2029');
 
 /** Last content change, for the sitemap. Bump it when the pages' copy changes. */
-export const CONTENT_UPDATED = '2026-12-03';
+export const CONTENT_UPDATED = '2026-12-08';
 
 /** Dev.to profile, where the articles are republished with the site as the original. */
 const DEVTO = 'https://dev.to/oluwaseyi_oshunwusi_e168a';

@@ -7,6 +7,8 @@ import type { Doc } from '../../shared/page.ts';
 
 /** The Korrect Cars case study goes live on 8 Dec 2026. */
 const CASE_DATE = '2026-12-08';
+/** Growth Without Reach, second edition, goes live on 8 Dec 2026. */
+const GWR_DATE = '2026-12-08';
 const DATE = '2026-11-25';
 const OLIST = 'https://olist-bi-shykeys.streamlit.app';
 const OLIST_CODE = 'https://github.com/shykeys-data/olist-ecommerce-bi';
@@ -274,7 +276,7 @@ Telegram, X and X Spaces, LinkedIn, email outreach, partner calls, campus networ
     eyebrow: 'Data analyst',
     h1: 'Data analyst turning business data into decisions you can act on',
     published: DATE,
-    updated: DATE,
+    updated: GWR_DATE,
     body: `I'm Oluwaseyi Oshunwusi, a data analyst in Lagos working in Python, SQL, Power BI and Streamlit. I start with the question your business needs answered, clean the data until the numbers hold, and finish with a dashboard and a short list of recommendations.
 
 My main case study analyses 99,441 real e-commerce orders, and I test my own findings before I publish them: two of mine didn't survive. [Read the case study](/work/olist-ecommerce-bi)
@@ -294,7 +296,7 @@ My main case study analyses 99,441 real e-commerce orders, and I test my own fin
 ## Results
 
 - **Olist E-commerce BI.** 99,441 Brazilian e-commerce orders over four weeks. Late deliveries pulled review scores from 4.3 stars to under 2, and only 2.2% of customers ever ordered again. Outputs: Python notebooks, a live Streamlit dashboard, a four-page Power BI executive report and four recommendations. [Case study](/work/olist-ecommerce-bi) · [Live dashboard](${OLIST}) · [Code on GitHub](${OLIST_CODE})
-- **Growth Without Reach.** Five African economies from 2020 to 2024 on World Bank open data, published as a LinkedIn series and a free digital book.
+- **Growth Without Reach.** Five African economies from 2020 to 2024 on World Bank open data. In the second edition I re-checked every number against the source and published the nine corrections. [Read the analysis](/writing/growth-without-reach)
 - **IBM Data Analyst capstone.** The 2024 Stack Overflow developer survey, 65,437 respondents: JavaScript leads job postings and PostgreSQL keeps growing. [Code on GitHub](https://github.com/shykeys-data/ibm-data-analyst-capstone)
 
 ## How we work together
@@ -341,6 +343,7 @@ Python (pandas, NumPy, SciPy, Plotly), SQL, Power BI, Streamlit, Jupyter and Goo
         href: '/writing/late-deliveries-and-repeat-customers',
         label: 'What 99,441 orders showed about late deliveries',
       },
+      { href: '/writing/growth-without-reach', label: 'Growth Without Reach: five African economies' },
     ],
   },
 ];
@@ -635,6 +638,115 @@ Check your own delivery promise against your actual delivery times, and look at 
       label: 'Send me your data question',
     },
     related: [{ href: '/data-analyst', label: 'See how I work as a data analyst' }],
+  },
+  {
+    kind: 'article',
+    slug: 'growth-without-reach',
+    path: '/writing/growth-without-reach',
+    name: 'Growth Without Reach: five African economies',
+    title: 'Growth Without Reach: 5 African Economies, 2020 to 2024',
+    description:
+      'What World Bank data on Nigeria, Kenya, Ghana, South Africa and Egypt shows about economic growth that never reaches ordinary people, 2020 to 2024.',
+    eyebrow: 'Data analysis · Economics',
+    h1: 'Growth Without Reach: what five African economies show about growth and welfare',
+    published: GWR_DATE,
+    updated: GWR_DATE,
+    body: `Five of Africa's biggest economies all grew between 2020 and 2024. Most of their people didn't feel it. I pulled five years of World Bank data on Nigeria, Kenya, Ghana, South Africa and Egypt with Python to find out why, and published the results in June 2026. In December I re-checked every number against the source, found nine mistakes, and corrected them in a second edition. Both the findings and the corrections are below.
+
+[Download the full report (PDF, 18 pages)](/growth-without-reach-second-edition.pdf)
+
+## The question
+
+If five major African economies have all grown since 2020, why does daily life for ordinary people tell a different story?
+
+## The data
+
+Every figure comes from the World Bank Open Data API, pulled in Google Colab with the \`wbgapi\` library: GDP growth, inflation, unemployment, exchange rates, GDP per person, extreme poverty and foreign direct investment, for 2020 to 2024. That gives 25 country-years for the main indicators.
+
+## The macro scorecard
+
+I ranked each country from 1 (best) to 5 (worst) on four measures and added up the ranks. Lowest total wins.
+
+| Country | GDP growth (avg) | Inflation (avg) | Unemployment (avg) | Currency index 2024 | Total | Overall |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kenya | 4.5% | 6.3% | 5.6% | 127 | 8 | 1st |
+| Ghana | 3.7% | 22.4% | 3.0% | 253 | 12 | Joint 2nd |
+| South Africa | 0.4% | 5.1% | 32.2% | 111 | 12 | Joint 2nd |
+| Egypt | 3.9% | 17.3% | 7.1% | 287 | 13 | 4th |
+| Nigeria | 1.3% | 21.4% | 4.2% | 412 | 15 | 5th |
+
+The currency index sets 2020 at 100. Nigeria's 412 means a dollar cost about four times as many naira in 2024 as in 2020: the naira lost about 76% of its value.
+
+## Finding 1: the best economy on paper has the most poverty
+
+Kenya tops the scorecard. It also has the highest extreme-poverty rate of the four countries with data: 45.5% of Kenyans lived on less than $3.00 a day in 2022.
+
+| Country | Below $3.00 a day | GDP per person, 2024 |
+| --- | --- | --- |
+| Kenya | 45.5% (2022) | $1,859 |
+| Nigeria | 41.8% (2022) | $2,325 |
+| South Africa | 17.4% (2022) | $5,716 |
+| Egypt | 1.4% (2021) | $4,138 |
+| Ghana | no recent survey | $2,173 |
+
+GDP per person is in constant 2015 US dollars. South Africa ranks joint second on the scorecard but has the lowest poverty rate of the three countries with large poverty, held down mainly by social grants rather than jobs: one in three people in its labour force is unemployed.
+
+## Finding 2: inflation and a falling currency move together
+
+Across the 25 country-years, high inflation and a weakening currency went together (correlation 0.74, p < 0.001). The link was strongest in Nigeria (0.94) and Egypt (0.83). Kenya and South Africa kept both inflation and their currencies relatively stable. This shows the two move together; it doesn't prove which one drives the other.
+
+## Finding 3: Nigeria's growth isn't reaching most Nigerians
+
+- GDP fell 6.4% in 2020, the deepest drop of the five, then grew 4.1% in 2024.
+- Inflation reached 33.2% in 2024, and Nigeria was the only one of the five where it was still rising.
+- The naira lost about 76% of its dollar value between 2020 and 2024.
+- 41.8% of Nigerians, about 93 million people, lived below $3.00 a day in 2022.
+- Net foreign direct investment averaged 0.4% of GDP.
+- GDP per person in 2024 ($2,325) was still about 10% below its 2015 level ($2,586).
+
+The economy is growing in total. With the population growing by more than 2% a year, that growth is shared among more people every year, and most of them are not better off.
+
+## What I corrected in the second edition
+
+Re-checking published work is part of the job, so here is everything the first edition got wrong:
+
+1. **Egypt was not the only economy to stay positive in 2020.** Ghana also grew (+0.5%).
+2. **Nigeria did not have the strongest growth in 2024.** Ghana (5.8%) and Kenya (4.7%) grew faster than Nigeria (4.1%).
+3. **The poverty line is $3.00 a day, not $2.15.** The World Bank updated the indicator; my figures were right, the label wasn't.
+4. **About 93 million Nigerians live in extreme poverty**, not "over 85 million".
+5. **Ghana and Nigeria do have GDP-per-person data.** I'd marked Ghana as missing and left Nigeria out.
+6. **Egypt's inflation eased in 2024.** It peaked at 33.9% in 2023 and fell to 28.3%.
+7. **Kenya did not rank first on every indicator.** My own scorecard put it 3rd on unemployment and 2nd on currency.
+8. **Ghana and South Africa tie on the scorecard** at 12 points each. I had ranked them 2nd and 3rd.
+9. **Two of my four correlations aren't statistically significant** with only 25 data points, and I'd read one of them as a trend.
+
+None of these changed the three findings above. The second edition also adds charts, a p-value for every correlation, and an appendix with all 25 rows of data, so you can check any number yourself.
+
+## Limits of this analysis
+
+- Poverty surveys are rare: for 2020 to 2024, Ghana has none, and Egypt, Nigeria and South Africa have one each.
+- Official unemployment in Nigeria counts informal work as employment, so 3% to 6% understates how many people lack decent work.
+- 25 country-years is a small sample. Treat the correlations as patterns worth testing, not laws.
+- The World Bank revises past figures, so a later data pull may differ slightly.
+
+## What I'd look at next
+
+State-level poverty within Nigeria, ECOWAS trade flows, whether mobile money adoption tracks poverty reduction in Kenya, and South Africa's unemployment by sector.
+
+[Download the full report (PDF)](/growth-without-reach-second-edition.pdf) · [See my other data work](/data-analyst)`,
+    cta: {
+      title: 'Want your data checked this carefully?',
+      body: 'Send me the question you want answered. I reply within 5 working days.',
+      href: '/contact',
+      label: 'Send me your data question',
+    },
+    related: [
+      { href: '/data-analyst', label: 'See how I work as a data analyst' },
+      {
+        href: '/writing/late-deliveries-and-repeat-customers',
+        label: 'What 99,441 orders showed about late deliveries',
+      },
+    ],
   },
 ];
 
