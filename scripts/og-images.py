@@ -20,6 +20,7 @@ PAGES = {
     'late-deliveries-and-repeat-customers': ('What 99,441 orders showed', 'Late deliveries and repeat customers'),
     'rebuilding-korrect-cars-wordpress-to-node': ('Rebuilding Korrect Cars', 'WordPress to Node.js, React & MySQL'),
     'growth-without-reach': ('Growth Without Reach', 'Five African economies, 2020 to 2024'),
+    'how-i-test-a-live-car-marketplace': ('How I Test a Live Marketplace', '96 API tests, Playwright and Docker'),
 }
 
 

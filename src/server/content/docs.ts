@@ -9,6 +9,8 @@ import type { Doc } from '../../shared/page.ts';
 const CASE_DATE = '2026-12-08';
 /** Growth Without Reach, second edition, goes live on 8 Dec 2026. */
 const GWR_DATE = '2026-12-08';
+/** Case study 2 (testing) goes live on 10 Dec 2026. */
+const TEST_DATE = '2026-12-10';
 const DATE = '2026-11-25';
 const OLIST = 'https://olist-bi-shykeys.streamlit.app';
 const OLIST_CODE = 'https://github.com/shykeys-data/olist-ecommerce-bi';
@@ -746,6 +748,81 @@ State-level poverty within Nigeria, ECOWAS trade flows, whether mobile money ado
         href: '/writing/late-deliveries-and-repeat-customers',
         label: 'What 99,441 orders showed about late deliveries',
       },
+    ],
+  },
+  {
+    kind: 'article',
+    slug: 'how-i-test-a-live-car-marketplace',
+    path: '/writing/how-i-test-a-live-car-marketplace',
+    name: 'How I test a live car marketplace',
+    title: 'How I Test a Live Car Marketplace Before Every Release',
+    description:
+      'Case study: the four checks every Korrect Cars release passes in under two minutes: TypeScript, 96 API tests, Playwright on phone and desktop, and Docker.',
+    eyebrow: 'Case study · Testing',
+    h1: 'How I test Korrect Cars, a live car marketplace, before every release',
+    published: TEST_DATE,
+    updated: TEST_DATE,
+    body: `Korrect Cars is a live car marketplace in Lagos. Partner dealers list their own cars, buyers check monthly payments with Pay Small Small, and staff run the site from a private console. One bad release could show a dealer someone else's cars, put the same car up twice, or show a buyer the wrong monthly payment. So nothing reaches the live site until four sets of checks have passed. On GitHub Actions the whole run takes under two minutes.
+
+## The four checks on every push
+
+| Check | What it proves | Time |
+| --- | --- | --- |
+| TypeScript over the JavaScript | No wrong types or missing fields in the server code | seconds |
+| 96 API tests on Node's built-in test runner | The rules of the business still hold | about 16 seconds |
+| Playwright on a phone and a desktop screen | A buyer can browse, open a car, work out payments and sign in | about 11 seconds |
+| Docker Compose with MySQL | The real build starts, loads the stock and serves a car page | under a minute |
+
+The API tests run against Node's built-in SQLite, so they need no database server. Each run starts from a fresh, empty database.
+
+## Tests that read like the business rules
+
+I name each test after the rule it protects, so a failing test tells you which promise broke. Some of the 96:
+
+- **Every dealer route keeps sellers apart.** One dealer signs in and tries to open, edit and mark as sold another dealer's car. Every attempt must come back "not found", and the car must not appear in their list or their buyer leads.
+- **Ten saves of the same new VIN at the same moment: exactly one wins.** The test fires ten listings for one car at once. One gets through and the other nine are refused, and the database holds exactly one live listing.
+- **Wrong passwords lock the account after 5 tries.**
+- **A customer account can never reach the staff API.**
+- **Pay Small Small estimate: 40% deposit and 20% charge on the balance.** The browser test checks the same figures on the home page calculator, down to the naira.
+- **The Paystack webhook refuses anything without a valid signature.**
+- **SIGTERM stops the app cleanly:** requests finish, the database closes and the process exits with code 0.
+- **36 states and the FCT, and 774 LGAs,** the official number in each state, so search by location never misses a car.
+
+## The browser tests
+
+Playwright runs each browser test twice, as a Pixel 7 phone and as a desktop Chrome window. Many buyers browse on their phones, so a layout that only works on a laptop counts as broken. The tests do what a buyer does:
+
+1. Open the car list, pick a car and check it shows a price (or "Call for price") and a WhatsApp button.
+2. Put a ₦10 million car into the Pay Small Small calculator with a 40% deposit over 24 months, and check it shows ₦4,000,000 down, ₦300,000 a month and ₦11,200,000 in total.
+3. Register, sign in and reach the account page.
+
+In CI a failed browser test gets one retry, and if it still fails the run keeps a report with a trace of every step.
+
+## The start-up test
+
+Tests on SQLite don't prove the real app starts on MySQL. So a separate job builds the Docker image, starts it with MySQL, waits for the health check, then requests the home page and a real car page from the sample stock. If the build is broken, this job fails before anything reaches the server.
+
+## After the checks pass
+
+A green run goes to a private staging copy first. Before the live site is updated, the deploy backs up the live database, and if the backup comes out empty it stops. Database changes run once, in order, and a restart never runs one twice. There's a test for that too.
+
+## What I'd copy from this
+
+- **Write a test for every bug you fix.** The project's README asks for one with every fix.
+- **Test rules, not code.** A test called "a second dealer cannot list a car that is already live" still makes sense to someone reading it in a year.
+- **Fire the dangerous request at the same moment.** Races don't show up when you test one request at a time.
+- **Test on a phone screen,** not only on the laptop you build on.
+
+[Read how I rebuilt Korrect Cars](/writing/rebuilding-korrect-cars-wordpress-to-node) · [Visit korrectcars.com](https://www.korrectcars.com) · [Code on GitHub](https://github.com/shykeys-data/korrectcars-app)`,
+    cta: {
+      title: 'Want releases you can trust?',
+      body: "Tell me about your app and I'll send a testing plan within 5 working days.",
+      href: '/contact',
+      label: 'Send me your app',
+    },
+    related: [
+      { href: '/full-stack-developer', label: 'See my full-stack work' },
+      { href: '/writing/rebuilding-korrect-cars-wordpress-to-node', label: 'How I rebuilt Korrect Cars' },
     ],
   },
 ];
