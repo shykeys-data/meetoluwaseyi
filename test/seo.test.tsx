@@ -13,10 +13,10 @@ const page = (doc: Doc, mode: 'playful' | 'serious' = 'serious') =>
   ({ route: doc.kind, path: doc.path, mode, intro: false, profile: PROFILE, projects: [], doc }) as PageData;
 
 describe('skill pages and articles', () => {
-  it('has four skill pages and six articles, with unique paths, short titles and descriptions', () => {
+  it('has four skill pages and seven articles, with unique paths, short titles and descriptions', () => {
     expect(SKILLS).toHaveLength(4);
-    expect(ARTICLES).toHaveLength(6);
-    expect(new Set(DOCS.map((d) => d.path)).size).toBe(10);
+    expect(ARTICLES).toHaveLength(7);
+    expect(new Set(DOCS.map((d) => d.path)).size).toBe(11);
     for (const d of DOCS) {
       expect(d.title.length, d.title).toBeLessThanOrEqual(62);
       expect(d.description.length, d.path).toBeLessThanOrEqual(160);
