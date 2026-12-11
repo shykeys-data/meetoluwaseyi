@@ -12,6 +12,11 @@ export interface Head {
   jsonLd: object[];
 }
 
+/** Search titles for project pages, where the project name alone says too little. */
+const PROJECT_TITLES: Record<string, string> = {
+  'olist-ecommerce-bi': 'Olist E-commerce BI Dashboard: 99,441 Orders Analysed',
+};
+
 const esc = (s: string) =>
   s.replace(
     /[&<>"']/g,
@@ -211,7 +216,7 @@ export function headFor(page: PageData, site: string): Head {
       return {
         ...base,
         canonical: site + '/',
-        title: `${p.name} | Full-Stack Engineer, Web3 Lead & Data Analyst`,
+        title: `${p.name} | Full-Stack Engineer, Web3 & Data`,
         description:
           'Full-stack engineer (React, Node.js, TypeScript), Web3 growth lead and data analyst in Lagos. Built Korrect Cars; grew crypto communities to 45,000+ members.',
         jsonLd: [
@@ -254,7 +259,7 @@ export function headFor(page: PageData, site: string): Head {
       if (!pr) break;
       return {
         ...base,
-        title: `${pr.title} · ${p.name}`,
+        title: PROJECT_TITLES[pr.slug] ?? `${pr.title} · ${p.name}`,
         description: pr.summary.slice(0, 160),
         jsonLd: [
           creativeWork(pr, p, site),
@@ -332,8 +337,9 @@ export function headFor(page: PageData, site: string): Head {
     case 'privacy':
       return {
         ...base,
-        title: `Privacy · ${p.name}`,
-        description: 'What this site collects, why, and how long it keeps it.',
+        title: `Privacy Policy · ${p.name}`,
+        description:
+          'What meetoluwaseyi.com keeps when you send a message: no stored IP, no ad cookies, messages deleted after 24 months. Follows the Nigeria Data Protection Act.',
         jsonLd: [],
       };
     case 'skill':
@@ -415,9 +421,10 @@ export function sitemapXml(site: string, projects: PublicProject[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-export function robotsTxt(site: string, allow: boolean, adminPath: string): string {
+/** The admin path is left out on purpose: listing it would publish it. Admin pages send noindex instead. */
+export function robotsTxt(site: string, allow: boolean): string {
   if (!allow) return 'User-agent: *\nDisallow: /\n';
-  return `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: ${adminPath}\n\nSitemap: ${site}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n`;
 }
 
 /** Plain-language summary so AI assistants describe Oluwaseyi accurately (llmstxt.org format). */

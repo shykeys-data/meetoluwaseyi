@@ -210,6 +210,12 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
     expect(llms).toContain('Open to remote full-stack roles');
   });
 
+  it('keeps the admin page out of search with a header, not a robots.txt line', async () => {
+    const admin = await fetch(base + ctx.config.ADMIN_PATH);
+    expect(admin.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    expect(await (await fetch(`${base}/robots.txt`)).text()).not.toContain(ctx.config.ADMIN_PATH);
+  });
+
   it('on the live site, sends the plain domain to www permanently, keeping the path', async () => {
     const live = createApp({
       ctx: { ...ctx, config: { ...ctx.config, isProd: true, SITE_URL: 'https://www.meetoluwaseyi.com' } },

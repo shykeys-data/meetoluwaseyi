@@ -181,8 +181,9 @@ describe('SEO and exports', () => {
     expect(xml).not.toContain('/work/b');
   });
   it('blocks everything in robots.txt off production', () => {
-    expect(robotsTxt('https://x', false, '/fixoluwaseyi')).toContain('Disallow: /');
-    expect(robotsTxt('https://x', true, '/fixoluwaseyi')).toContain('Disallow: /fixoluwaseyi');
+    expect(robotsTxt('https://x', false)).toContain('Disallow: /');
+    expect(robotsTxt('https://x', true)).toContain('Disallow: /api/');
+    expect(robotsTxt('https://x', true)).not.toContain('fixoluwaseyi');
   });
   it('neutralises spreadsheet formulas in CSV', () => {
     const csv = toCsv([

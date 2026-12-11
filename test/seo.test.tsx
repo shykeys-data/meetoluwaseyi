@@ -4,9 +4,10 @@ import { render } from '../src/web/entry-server.tsx';
 import { headFor, headHtml, sitemapXml } from '../src/server/seo.ts';
 import { analyticsScripts } from '../src/server/render.ts';
 import { ARTICLES, DOCS, SKILLS, docForPath } from '../src/server/content/docs.ts';
-import { PROFILE } from '../src/server/db/seed-data.ts';
+import { PROFILE, PROJECTS } from '../src/server/db/seed-data.ts';
 import { markdown, safeHref } from '../src/web/lib/markdown.tsx';
 import type { Doc, PageData } from '../src/shared/page.ts';
+import type { PublicProject } from '../src/shared/schemas.ts';
 
 const SITE = 'https://www.meetoluwaseyi.com';
 const page = (doc: Doc, mode: 'playful' | 'serious' = 'serious') =>
@@ -57,6 +58,7 @@ describe('skill pages and articles', () => {
   it('puts the full name and the developer role in the home title', () => {
     const home = headFor({ ...page(SKILLS[0]!), route: 'home', path: '/' }, SITE);
     expect(home.title).toMatch(/^Oluwaseyi Oshunwusi \| Full-Stack Engineer/);
+    expect(home.title.length).toBeLessThanOrEqual(60);
     expect(home.description.length).toBeLessThanOrEqual(160);
   });
 
@@ -156,6 +158,23 @@ describe('hub pages carry search words and structured data', () => {
       expect(h.description.length).toBeGreaterThanOrEqual(120);
       expect(h.description.length).toBeLessThanOrEqual(160);
     }
+  });
+  it('gives the Olist case study a search title and Privacy a full description', () => {
+    const olist = PROJECTS.find((x) => x.slug === 'olist-ecommerce-bi') as unknown as PublicProject;
+    const project = headFor(
+      {
+        ...page(SKILLS[0]!),
+        route: 'project',
+        path: '/work/olist-ecommerce-bi',
+        doc: undefined,
+        project: olist,
+      },
+      SITE,
+    );
+    expect(project.title).toBe('Olist E-commerce BI Dashboard: 99,441 Orders Analysed');
+    const privacy = headFor({ ...page(SKILLS[0]!), route: 'privacy', path: '/privacy', doc: undefined }, SITE);
+    expect(privacy.description.length).toBeGreaterThanOrEqual(120);
+    expect(privacy.description.length).toBeLessThanOrEqual(160);
   });
   it('lists the articles on Writing and marks Contact as a ContactPage', () => {
     const w = hub('writing', '/writing').jsonLd[0] as {

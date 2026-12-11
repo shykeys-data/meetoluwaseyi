@@ -34,7 +34,7 @@ export function pagesRouter(ctx: Ctx, renderer: DocumentRenderer): express.Route
   // ---------- Machine-readable files, built from the database ----------
   r.get('/robots.txt', (_req, res) => {
     res.type('text/plain').setHeader('Cache-Control', 'public, max-age=3600');
-    res.send(robotsTxt(site, indexable, ctx.config.ADMIN_PATH));
+    res.send(robotsTxt(site, indexable));
   });
   r.get(
     '/sitemap.xml',
