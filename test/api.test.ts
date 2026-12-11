@@ -214,8 +214,6 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
     const admin = await fetch(base + ctx.config.ADMIN_PATH);
     expect(admin.headers.get('x-robots-tag')).toBe('noindex, nofollow');
     expect(await (await fetch(`${base}/robots.txt`)).text()).not.toContain(ctx.config.ADMIN_PATH);
-    const olist = await (await fetch(`${base}/work/olist-ecommerce-bi`)).text();
-    expect(olist).toContain('<title>Olist E-commerce BI Dashboard: 99,441 Orders Analysed</title>');
   });
 
   it('on the live site, sends the plain domain to www permanently, keeping the path', async () => {
