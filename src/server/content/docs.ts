@@ -11,6 +11,8 @@ const CASE_DATE = '2026-12-08';
 const GWR_DATE = '2026-12-08';
 /** Case study 2 (testing) goes live on 10 Dec 2026. */
 const TEST_DATE = '2026-12-10';
+/** Community KPIs article goes live on 17 Dec 2026. */
+const KPI_DATE = '2026-12-17';
 const DATE = '2026-11-25';
 const OLIST = 'https://olist-bi-shykeys.streamlit.app';
 const OLIST_CODE = 'https://github.com/shykeys-data/olist-ecommerce-bi';
@@ -823,6 +825,89 @@ A green run goes to a private staging copy first. Before the live site is update
     related: [
       { href: '/full-stack-developer', label: 'See my full-stack work' },
       { href: '/writing/rebuilding-korrect-cars-wordpress-to-node', label: 'How I rebuilt Korrect Cars' },
+    ],
+  },
+  {
+    kind: 'article',
+    slug: 'crypto-community-kpis',
+    path: '/writing/crypto-community-kpis',
+    name: 'Crypto community KPIs beyond member count',
+    title: 'Crypto Community KPIs: What to Track Beyond Member Count',
+    description:
+      'The seven numbers I check every week in a crypto exchange community: active members, new-member retention, traders, creator sign-ups, classes and safety.',
+    eyebrow: 'Community management',
+    h1: 'Crypto community KPIs: what to track beyond member count',
+    published: KPI_DATE,
+    updated: KPI_DATE,
+    body: `A crypto group with 25,000 members can still be a quiet room. Member count tells you how many people joined. It doesn't tell you how many read this morning's brief, how many came back after their first week, or how many ever placed a trade.
+
+The exchange community I manage went from zero to more than 25,000 members in under a year, and more than 7,000 of those members became active futures traders. The second number is the one the business cares about, and member count alone would never have shown it. Here are the seven numbers I check every week instead.
+
+## The seven numbers
+
+| KPI | What it tells you | Where to get it |
+| --- | --- | --- |
+| Weekly active members | How many people are actually in the room | Telegram group statistics |
+| New-member retention | Whether people who join stay past their first month | Joins and leaves per week |
+| Members who trade | Whether the community moves the business | Tracked links or codes from the exchange |
+| Sign-ups by source | Which creators and campaigns bring traders | One link or code per source |
+| Class attendance | Whether education reaches people | Live session numbers |
+| Questions answered | Whether members trust the room | Open questions at the end of each day |
+| Spam and scams removed | Whether the room is safe | Moderation bot logs |
+
+## 1. Weekly active members
+
+Count the people who posted, replied, reacted or voted in a poll in the last seven days. Telegram gives larger groups a statistics page with members, messages and the people who post. Watch the share of active members, not only the total. A morning habit moves this number more than anything else: our group opens every day with a 7AM market brief, and quiet members reply to it because it's easy to reply to.
+
+## 2. New-member retention
+
+Every week, look at how many people joined and how many left. If a creator campaign brings 2,000 joins and 1,500 leave within a month, the campaign bought a spike, not members. Check where the leavers came from before you pay for the next one.
+
+## 3. Members who become traders
+
+For an exchange, this is the number that pays for the community. Give the group its own sign-up link or referral code, then follow it through sign-up, first deposit and first trade. When you know how many members trade, you can show the business exactly what the community earns.
+
+## 4. Sign-ups by source
+
+Give every creator, campaign and event its own link or code. I judge creator partnerships on sign-ups, not impressions, and renew only the ones whose audiences trade. Creators with big follower counts don't always bring traders.
+
+## 5. Class attendance
+
+Weekly live trading classes take new members from futures basics to risk management. Track who attends, who asks questions and who trades in the following weeks. At Gate.io, monthly classes turned an estimated 2,000 to 3,000 members into active traders. Attendance also tells you which topics to teach next.
+
+## 6. Questions answered
+
+Members judge a crypto community by what happens when something goes wrong: a stuck withdrawal, a missing deposit, a fee they don't understand. At the end of each day, count the questions still open. Escalate user problems to support quickly, before a private worry becomes a public complaint.
+
+## 7. Spam and scams removed
+
+A growing crypto group attracts fake admins, scam links and spam bots. I replaced the group's paid moderation tools with a free custom Telegram bot, and its logs show how many spam messages and fake accounts it removed each week. A sudden jump usually means a scam wave is starting, and members need a warning pinned.
+
+## A weekly report in five lines
+
+Every week I put these numbers in one short report:
+
+1. Members and weekly active members, with the change from last week.
+2. Joins, leaves and where the new members came from.
+3. Sign-ups, first deposits and active traders from the community.
+4. Classes, AMAs and games held, with attendance.
+5. Questions open, problems escalated and scams removed.
+
+If you only track one number beyond member count, track members who trade. It's the number your exchange will ask about.
+
+[Read how I grew the community to 25,000+](/writing/growing-a-crypto-community-in-africa) · [Five lessons from launching an exchange in Nigeria](/writing/launching-a-crypto-exchange-in-nigeria)`,
+    cta: {
+      title: 'Want a community that trades, not just grows?',
+      body: "Tell me where your community is today and I'll show you what I'd track first.",
+      href: '/contact',
+      label: 'Talk to me about your community',
+    },
+    related: [
+      { href: '/web3-community-manager', label: 'See how I work as a Web3 community manager' },
+      {
+        href: '/writing/growing-a-crypto-community-in-africa',
+        label: 'How I grew a crypto community to 25,000+',
+      },
     ],
   },
 ];

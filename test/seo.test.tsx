@@ -14,10 +14,10 @@ const page = (doc: Doc, mode: 'playful' | 'serious' = 'serious') =>
   ({ route: doc.kind, path: doc.path, mode, intro: false, profile: PROFILE, projects: [], doc }) as PageData;
 
 describe('skill pages and articles', () => {
-  it('has four skill pages and seven articles, with unique paths, short titles and descriptions', () => {
+  it('has four skill pages and eight articles, with unique paths, short titles and descriptions', () => {
     expect(SKILLS).toHaveLength(4);
-    expect(ARTICLES).toHaveLength(7);
-    expect(new Set(DOCS.map((d) => d.path)).size).toBe(11);
+    expect(ARTICLES).toHaveLength(8);
+    expect(new Set(DOCS.map((d) => d.path)).size).toBe(12);
     for (const d of DOCS) {
       expect(d.title.length, d.title).toBeLessThanOrEqual(62);
       expect(d.description.length, d.path).toBeLessThanOrEqual(160);
@@ -172,7 +172,10 @@ describe('hub pages carry search words and structured data', () => {
       SITE,
     );
     expect(project.title).toBe('Olist E-commerce BI Dashboard: 99,441 Orders Analysed');
-    const privacy = headFor({ ...page(SKILLS[0]!), route: 'privacy', path: '/privacy', doc: undefined }, SITE);
+    const privacy = headFor(
+      { ...page(SKILLS[0]!), route: 'privacy', path: '/privacy', doc: undefined },
+      SITE,
+    );
     expect(privacy.description.length).toBeGreaterThanOrEqual(120);
     expect(privacy.description.length).toBeLessThanOrEqual(160);
   });
