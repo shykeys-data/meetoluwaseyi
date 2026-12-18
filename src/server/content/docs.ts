@@ -926,7 +926,7 @@ If you only track one number beyond member count, track members who trade. It's 
     updated: KJOBS_DATE,
     body: `Search "remote jobs" from Lagos or Nairobi and a lot of what you find says "remote" and means "remote, but only in the US". You read the whole post, then find the line that rules you out. Some of the rest ask for a "registration fee" before an interview.
 
-[Korrect Jobs](https://korrectjobs.com) went live on 18 December 2026 to fix both problems. Every job on it is open to people in at least one African country, every job says exactly which countries can apply, and every post is scored for scam signals before anyone sees it. Job seekers never pay. I built it in TypeScript with NestJS, server-rendered React and MySQL.
+[Korrect Jobs](https://korrectjobs.com) went live on 18 December 2026 to fix both problems. Every job on it is open to people in at least one African country, every job says exactly which countries can apply, and every post is scored for scam signals before anyone sees it. Job seekers never pay. Uwem of [Youkay Media](https://youkaymedia.com.ng) designed the UI and UX, and I wrote the code in TypeScript with NestJS, server-rendered React and MySQL.
 
 ## Where the jobs come from
 
