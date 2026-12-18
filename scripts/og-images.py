@@ -21,6 +21,7 @@ PAGES = {
     'rebuilding-korrect-cars-wordpress-to-node': ('Rebuilding Korrect Cars', 'WordPress to Node.js, React & MySQL'),
     'growth-without-reach': ('Growth Without Reach', 'Five African economies, 2020 to 2024'),
     'crypto-community-kpis': ('Crypto community KPIs', 'What to track beyond member count'),
+    'building-korrect-jobs': ('Building Korrect Jobs', 'Jobs people in Africa can apply for'),
     'how-i-test-a-live-car-marketplace': ('How I Test a Live Marketplace', '96 API tests, Playwright and Docker'),
 }
 

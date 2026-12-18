@@ -13,6 +13,8 @@ const GWR_DATE = '2026-12-08';
 const TEST_DATE = '2026-12-10';
 /** Community KPIs article goes live on 17 Dec 2026. */
 const KPI_DATE = '2026-12-17';
+/** Korrect Jobs case study goes live with the site launch, 18 Dec 2026. */
+const KJOBS_DATE = '2026-12-18';
 const DATE = '2026-11-25';
 const OLIST = 'https://olist-bi-shykeys.streamlit.app';
 const OLIST_CODE = 'https://github.com/shykeys-data/olist-ecommerce-bi';
@@ -908,6 +910,101 @@ If you only track one number beyond member count, track members who trade. It's 
         href: '/writing/growing-a-crypto-community-in-africa',
         label: 'How I grew a crypto community to 25,000+',
       },
+    ],
+  },
+  {
+    kind: 'article',
+    slug: 'building-korrect-jobs',
+    path: '/writing/building-korrect-jobs',
+    name: 'Building Korrect Jobs',
+    title: 'Building Korrect Jobs: A Job Board for Applicants in Africa',
+    description:
+      'Case study: how Korrect Jobs reads 9 job sources, keeps only jobs open to people in Africa, scores every post for scams, and runs on one Node process.',
+    eyebrow: 'Case study · Full-stack',
+    h1: 'Building Korrect Jobs, a job board that only shows jobs people in Africa can apply for',
+    published: KJOBS_DATE,
+    updated: KJOBS_DATE,
+    body: `Search "remote jobs" from Lagos or Nairobi and a lot of what you find says "remote" and means "remote, but only in the US". You read the whole post, then find the line that rules you out. Some of the rest ask for a "registration fee" before an interview.
+
+[Korrect Jobs](https://korrectjobs.com) went live on 18 December 2026 to fix both problems. Every job on it is open to people in at least one African country, every job says exactly which countries can apply, and every post is scored for scam signals before anyone sees it. Job seekers never pay. I built it in TypeScript with NestJS, server-rendered React and MySQL.
+
+## Where the jobs come from
+
+The site reads nine sources: Remote OK, Jobicy, Himalayas, Arbeitnow and RemoteJobs.org, plus company job boards on Greenhouse, Lever, Ashby and Workable. Employers can also post directly, for free.
+
+Each job keeps a link to the page where it was first posted, and the Apply button sends you there. Korrect Jobs doesn't collect CVs. A job closes when its source drops it, when its closing date passes, or after 30 days, so the list doesn't fill up with dead posts.
+
+The same job often appears on two or three sources. Before saving, the importer cleans the title (dropping words like "Remote" and "Senior") and checks it against the company, so one job shows once.
+
+## Who can apply: the rule that decides everything
+
+Every job gets one of six labels:
+
+| Label | Meaning | What happens |
+| --- | --- | --- |
+| Countries | Open to a named list of African countries | Published, with the list shown |
+| Africa | Open anywhere in Africa | Published |
+| EMEA | Europe, the Middle East and Africa | Published |
+| Worldwide | Open to anyone | Published |
+| Not Africa | Names only places outside Africa | Never published |
+| Unclear | No usable location | Sent to a moderator |
+
+Location text arrives in every shape: "Remote - Nigeria, Kenya", "Anywhere", "EMEA", "Lagos, NG". The parser knows all 54 African countries with their other names, so "Ivory Coast" counts as Côte d'Ivoire. It matches longer names first, so "South Africa" never reads as "Africa", and it ignores look-alikes such as Papua New Guinea.
+
+The trickiest case is the fake worldwide job. If a post says "Worldwide" but the description says "must be based in the US" or "authorised to work in the UK", it gets the Not Africa label and never goes live. On-site and hybrid jobs only count when the office is in an African country.
+
+## Scoring every post for scams
+
+Before a job goes live, it gets a scam score out of 100. Asking applicants to pay a fee or deposit adds 60 points. Paying in crypto or asking for an "investment" adds 40. Moving applicants to WhatsApp or Telegram adds 25, and so does network-marketing language. Link shorteners, personal email addresses, all-caps titles, entry-level jobs paying far above the market and very thin descriptions add smaller amounts.
+
+| Score | What happens |
+| --- | --- |
+| Under 30 | Goes live |
+| 30 to 69 | Waits for a moderator |
+| 70 or more | Rejected |
+
+Posts sent in directly by employers get a stricter look than jobs read from company job boards. Visitors can report a job too, and three open scam reports hide it until a moderator checks.
+
+## Helping people find the right job
+
+- **Pages for each country and for major cities.** /remote-jobs-kenya lists remote jobs open to Kenya, and /jobs-in-lagos lists jobs in Lagos.
+- **Email job alerts.** You choose a search and a country, then confirm by email before anything is sent. Every alert email has an unsubscribe link.
+- **Recommendations without an account.** Your recent searches are kept in your own browser, not in a database. When the site recommends jobs, the browser sends only the search words.
+- **Auto-posting.** New jobs can go out to a Telegram channel and a LinkedIn page on their own, with a daily limit so followers aren't flooded.
+
+## Built to be found by Google and AI search
+
+Every job page carries JobPosting structured data, so Google can show it in job search. Sitemaps list every live job. When jobs open or close, the site tells Bing through IndexNow within minutes, and Bing's index also feeds ChatGPT search and Copilot. An llms.txt file gives AI tools a plain summary of the site.
+
+## Running it on shared hosting
+
+The site runs on DirectAdmin shared hosting, so there's no Docker and no Redis, and only 8 MySQL connections per account. I wrote each big decision down as a short decision record:
+
+- **One Node process.** NestJS serves the API and also hands every page request to React Router's server renderer. Pages call the services directly, with no extra HTTP call.
+- **Background work on a cron job.** A worker starts every 5 minutes, takes a MySQL lock so two runs never overlap, and stops itself after 4 minutes. Tasks wait in a MySQL table.
+- **Kysely and plain SQL migrations instead of Prisma.** Prisma downloads a native engine when it installs, and the build machine couldn't reach the server it downloads from. Kysely is plain JavaScript, and the SQL I read is the SQL that runs.
+- **A connection budget.** The website gets 3 connections, the worker 2 and staging 2, which leaves 1 spare.
+
+## How a change reaches the live site
+
+Every push to main runs the tests on a real MySQL 8 database, including Playwright browser tests that act like a visitor and like an admin. If they pass, the server builds a staging copy, checks it like a visitor, then releases the same commit to korrectjobs.com and checks that too. A rollback is one button: pick an earlier commit, and the release refuses any commit that didn't pass the tests. An uptime check runs every 15 minutes and opens a GitHub issue when the site is down.
+
+## What I'd take into the next project
+
+- **Write the hardest rule first.** Here, that was deciding who can apply. The rest of the site depends on it.
+- **Score instead of block.** A points system with a moderation band in the middle catches scams without throwing away real jobs.
+- **Design for the server you actually have.** One process, a cron worker and a fixed connection budget fit shared hosting well, and the same code can move to a bigger server later.
+
+[Visit korrectjobs.com](https://korrectjobs.com) · [Code on GitHub](https://github.com/shykeys-data/kjobs) · [How I test Korrect Cars](/writing/how-i-test-a-live-car-marketplace)`,
+    cta: {
+      title: 'Need a platform built for African users?',
+      body: "Tell me what you want to build and I'll send a plan and a quote within 5 working days.",
+      href: '/contact',
+      label: 'Send me your brief',
+    },
+    related: [
+      { href: '/full-stack-developer', label: 'See my full-stack work' },
+      { href: '/writing/rebuilding-korrect-cars-wordpress-to-node', label: 'How I rebuilt Korrect Cars' },
     ],
   },
 ];
