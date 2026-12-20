@@ -155,6 +155,30 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
        WHERE slug = 'korrect-cars' AND JSON_LENGTH(stack) = 3`,
     ],
   },
+  {
+    // December 2026 CV refresh: the Korrect Cars suite now runs 96 API tests, the Safety Bot card says it
+    // was built and submitted (not running live), and Korrect Jobs gets its own card. Only launch wording
+    // is replaced, so anything edited in admin is left alone; the new card is added once.
+    id: '008_dec_2026_projects',
+    statements: [
+      `UPDATE projects
+         SET stack = JSON_ARRAY('Node.js', 'Express 5', 'React', 'TypeScript', 'MySQL', 'Docker', 'Playwright', '96 API tests')
+       WHERE slug = 'korrect-cars' AND JSON_CONTAINS(stack, '"88 API tests"')`,
+      `UPDATE projects
+         SET summary = 'A free custom moderation bot, built to keep a 25,000-member exchange community clear of spam and fake followers without paid tools. Submitted for deployment.'
+       WHERE slug = 'telegram-safety-bot'
+         AND summary = 'Replaced paid moderation tools with a free custom bot that keeps a 25,000-member exchange community clear of spam and fake followers.'`,
+      `INSERT INTO projects (slug, title, pillars, summary, cover, mark, stack, links, featured, sort_order, status, hidden, case_study)
+       SELECT 'korrect-jobs', 'Korrect Jobs', JSON_ARRAY('ventures'),
+         'Remote and local jobs open to applicants across Africa, imported from 10 sources and screened for scams. Every job shows which African countries can apply. Live at korrectjobs.com.',
+         NULL, 'Jobs for Africa',
+         JSON_ARRAY('NestJS', 'React Router', 'TypeScript', 'MySQL', 'Kysely', 'Playwright'),
+         JSON_OBJECT('live', 'https://korrectjobs.com', 'repo', 'https://github.com/shykeys-data/kjobs'),
+         1, 25, 'published', 0, NULL
+       FROM DUAL
+       WHERE NOT EXISTS (SELECT 1 FROM projects WHERE slug = 'korrect-jobs')`,
+    ],
+  },
 ];
 
 /** Nested REPLACE() calls for a text migration. Values are fixed strings written here, never user input. */

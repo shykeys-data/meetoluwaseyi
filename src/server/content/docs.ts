@@ -362,7 +362,7 @@ export const ARTICLES: Doc[] = [
     name: 'Rebuilding Korrect Cars: WordPress to Node.js',
     title: 'Rebuilding a Car Marketplace: WordPress to Node.js and React',
     description:
-      'Case study: how I rebuilt korrectcars.com, a Lagos car marketplace, from WordPress into Node.js, Express 5, React and MySQL, with 88 API tests on every push.',
+      'Case study: how I rebuilt korrectcars.com, a Lagos car marketplace, from WordPress into Node.js, Express 5, React and MySQL, with 96 API tests on every push.',
     eyebrow: 'Case study · Full-stack development',
     h1: 'Rebuilding Korrect Cars: from WordPress to Node.js, React and MySQL',
     published: CASE_DATE,
@@ -387,7 +387,7 @@ This is what the business needed, the decisions that shaped the build, and how e
 | Server | Node.js and Express 5 |
 | Database | MySQL in production, Node's built-in SQLite in tests |
 | Checks | Zod on every API body, TypeScript checking over the server code |
-| Tests | 88 API tests, Playwright on a phone and a desktop screen, a Docker start-up test |
+| Tests | 96 API tests, Playwright on a phone and a desktop screen, a Docker start-up test |
 | Hosting | DirectAdmin Node.js app behind Cloudflare |
 
 The cars, blog posts and pages came across from the old WordPress site, so nothing published before the rebuild was lost.
@@ -402,7 +402,7 @@ The cars, blog posts and pages came across from the old WordPress site, so nothi
 
 ## How every release is tested
 
-Every push runs TypeScript, 88 API tests, Playwright browser tests on a phone and a desktop screen, and a test that starts the app in Docker. The API tests run on SQLite, so they need no database server and finish in seconds. A change then goes to a private staging copy, and the live database is backed up before each update.
+Every push runs TypeScript, 96 API tests, Playwright browser tests on a phone and a desktop screen, and a test that starts the app in Docker. The API tests run on SQLite, so they need no database server and finish in seconds. A change then goes to a private staging copy, and the live database is backed up before each update.
 
 ## Built for search and AI search
 

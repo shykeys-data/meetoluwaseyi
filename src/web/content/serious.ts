@@ -29,7 +29,7 @@ export const PILLARS = [
     t: 'Building',
     c: AMBER,
     bg: 'linear-gradient(160deg,rgba(245,165,36,.14) 0%,rgba(16,19,25,.25) 60%)',
-    b: 'Products that ship. I rebuilt Korrect Cars from WordPress into Node.js, Express 5, React and MySQL, and every push runs TypeScript checks, 88 API tests, Playwright browser tests and a Docker start-up test. Plus a free moderation bot that replaced paid tools.',
+    b: 'Products that ship. I rebuilt Korrect Cars from WordPress into Node.js, Express 5, React and MySQL, and every push runs TypeScript checks, 96 API tests, Playwright browser tests and a Docker start-up test. Then Korrect Jobs: a job board for Africa on NestJS, React and MySQL, built and launched in a week.',
     tags: ['WordPress', 'MERN', 'Bots'],
   },
   {
