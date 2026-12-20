@@ -66,8 +66,8 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
   it('seeds twice with identical results', async () => {
     const first = await seed(db);
     const second = await seed(db);
-    expect(first.projectsCreated).toBe(7);
-    expect(second).toEqual({ profile: 'saved', projectsCreated: 0, projectsKept: 7 });
+    expect(first.projectsCreated).toBe(8);
+    expect(second).toEqual({ profile: 'saved', projectsCreated: 0, projectsKept: 8 });
   });
 
   it('rejects a duplicate slug at the database', async () => {
@@ -92,7 +92,7 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
     const p = await (await fetch(`${base}/api/v1/profile`)).json();
     expect(p.data.name).toBe('Oluwaseyi Oshunwusi');
     const list = await (await fetch(`${base}/api/v1/projects`)).json();
-    expect(list.data).toHaveLength(7);
+    expect(list.data).toHaveLength(8);
     expect(list.data[0]).not.toHaveProperty('repo');
     const missing = await fetch(`${base}/api/v1/projects/nope`);
     expect(missing.status).toBe(404);

@@ -158,7 +158,8 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
   {
     // December 2026 CV refresh: the Korrect Cars suite now runs 96 API tests, the Safety Bot card says it
     // was built and submitted (not running live), and Korrect Jobs gets its own card. Only launch wording
-    // is replaced, so anything edited in admin is left alone; the new card is added once.
+    // is replaced, so anything edited in admin is left alone; the new card is added once, and only to a
+    // database that already has launch content (a fresh one gets it from the seed).
     id: '008_dec_2026_projects',
     statements: [
       `UPDATE projects
@@ -176,7 +177,8 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
          JSON_OBJECT('live', 'https://korrectjobs.com', 'repo', 'https://github.com/shykeys-data/kjobs'),
          1, 25, 'published', 0, NULL
        FROM DUAL
-       WHERE NOT EXISTS (SELECT 1 FROM projects WHERE slug = 'korrect-jobs')`,
+       WHERE NOT EXISTS (SELECT 1 FROM projects WHERE slug = 'korrect-jobs')
+         AND EXISTS (SELECT 1 FROM projects WHERE slug = 'korrect-cars')`,
     ],
   },
 ];
