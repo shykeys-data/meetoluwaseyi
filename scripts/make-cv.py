@@ -35,8 +35,8 @@ s += [Paragraph('OLUWASEYI OSHUNWUSI', name),
 
 s += [section('Professional summary'), Paragraph(
     'Full-stack developer building for the web since 2014, working in JavaScript, React, Node.js, Express, MySQL and Python. '
-    'Rebuilt a car marketplace from WordPress into a full-stack web app, built a Telegram moderation bot that replaced a paid service, '
-    'and ships server-rendered sites with automated tests and automatic rollback. '
+    'Rebuilt a car marketplace from WordPress into a full-stack web app, launched Korrect Jobs, a job board for applicants across Africa, '
+    'built a Telegram moderation bot to replace a paid service, and ships server-rendered sites with automated tests and automatic rollback. '
     'Data analyst with an end-to-end business intelligence (BI) project on 99,441 e-commerce orders, from data modelling to a live dashboard. '
     'Web3 community and growth lead: grew a global crypto exchange\'s African community from zero to 25,000+ members in under a year, '
     'and Gate.io\'s Nigeria and Africa community to 20,000+. Open to remote full-stack roles and freelance projects.', body)]
@@ -45,24 +45,18 @@ s += [section('Selected projects')]
 s += [job('Korrect Cars web app', 'car marketplace for Lagos', '2026 · Node.js, Express, React, MySQL · github.com/shykeys-data/korrectcars-app', [
     'Rebuilt a WordPress car marketplace as a full-stack JavaScript web app on MySQL.',
     'Email-verified sign-up, an admin dashboard, vehicle listings, a peer-to-peer car swap module and an instalment calculator (6 to 48 months).',
+    'Every push runs 96 API tests, Playwright browser tests and a Docker start-up test in GitHub Actions.',
     'Wrote all the code; UI/UX design by Uwem.']),
-      job('meetoluwaseyi.com', 'personal site, live', '2026 · React 19, TypeScript, Express 5, MySQL, Vite, Zod', [
-    'Server-rendered React with an Express API on shared hosting; two modes (playful and serious) on one URL.',
-    'Admin with two-factor sign-in, lockout, CSRF protection, rate-limited forms and a strict content security policy.',
-    'GitHub Actions CI with Vitest, Playwright and CodeQL; pull-based deploys with health checks and automatic rollback; structured data and IndexNow.']),
-      job('Olist e-commerce business intelligence', 'data project', '2026 · Python, pandas, SQL, DuckDB, SciPy, Plotly, Streamlit, Power BI', [
-    'End-to-end pipeline on 99,441 orders: 9 raw tables into a star schema, with 14 automated checks so revenue reconciles to the cent.',
-    'SQL KPI layer, cohort retention and RFM segmentation into 7 groups; only 2.2% of customers buy again once split orders are corrected.',
-    'Hypothesis tests: late deliveries average 2.27 stars against 4.29 on time; slower regions rate worse (Spearman r = -0.84, p < 0.001).',
-    'Live Streamlit dashboard and a four-page Power BI report; dropped two early findings that failed validation.']),
-      job('Telegram Safety Bot', 'moderation bot, in production', '2026 · Python, Node.js, Telegram Bot API', [
-    'Wrote the product requirements and built a bot that removes spam and fake accounts in a 25,000+ member group, replacing a paid service.']),
-      job('RateDesk', 'in development', 'MERN', [
-    'Bureau de change rate-comparison and booking platform for Nigerians, with clearly labelled indicative rates.'])]
+      job('Korrect Jobs', 'job board for Africa, live', '2026 · TypeScript, NestJS, React Router, MySQL, Kysely · github.com/shykeys-data/kjobs', [
+    'Remote and local jobs open to applicants across Africa, imported from 10 sources, with duplicates removed and each job tagged with the African countries that can apply.',
+    'Scam scoring sends each listing to publish, moderation or rejection; email job alerts and a back office with staff roles.',
+    'CI on MySQL 8 with Vitest and Playwright, staged releases with automatic rollback, nightly backups and an uptime check. UI/UX design by Uwem.']),
+      job('Telegram Safety Bot', 'moderation bot, built', '2026 · Python, Node.js, Telegram Bot API', [
+    'Wrote the product requirements and built a bot to remove spam and fake accounts in a 25,000+ member group without a paid service; submitted for deployment.'])]
 
 s += [section('Skills'),
-      Paragraph('<b>Development:</b> JavaScript, TypeScript, React, Node.js, Express, Python, HTML, CSS, Vite, REST APIs, Telegram Bot API, Zod · '
-                '<b>Databases:</b> MySQL, MongoDB, SQL, DuckDB · <b>Testing and delivery:</b> Git, GitHub Actions, Vitest, Playwright, CodeQL, Cloudflare, DirectAdmin, cPanel · '
+      Paragraph('<b>Development:</b> JavaScript, TypeScript, React, Node.js, Express, NestJS, Python, HTML, CSS, Vite, REST APIs, Telegram Bot API, Zod · '
+                '<b>Databases:</b> MySQL, PostgreSQL, MongoDB, SQL, DuckDB, Kysely · <b>Testing and delivery:</b> Git, GitHub Actions, Docker, Vitest, Playwright, CodeQL, Cloudflare, DirectAdmin, cPanel · '
                 '<b>Data:</b> pandas, NumPy, SciPy, Plotly, Streamlit, Power BI, Excel, data modelling, cohort analysis, hypothesis testing, KPI reporting · '
                 '<b>Growth:</b> community growth, KOL partnerships, AMAs and X Spaces, trading education, Google Analytics, Google Ads, SEO, A/B testing · '
                 '<b>Also:</b> WordPress, Search Console, communication, stakeholder reporting', body)]
@@ -70,9 +64,13 @@ s += [section('Skills'),
 s += [job('Community Manager (Africa)', 'Global crypto exchange', 'December 2024 to present', heading='Professional experience', bullets=[
     'Grew the African community from zero to 25,000+ members in under 12 months; live trading lectures turned 7,000+ members into active futures traders.',
     'Run daily engagement and moderation across channels, and escalate user issues to support before they become complaints.',
-    'Built a Telegram moderation bot in Python and Node.js that replaced paid tools; track community KPIs and present weekly reports to management.',
+    'Built a Telegram moderation bot in Python and Node.js to replace paid tools; track community KPIs and present weekly reports to management.',
     'Host AMAs on X Spaces and Telegram; run KOL partnerships judged on trader sign-ups; sourced and onboarded a licensed Nigerian payments provider.',
     'Write community newsletters and produce campaign visuals for Telegram, X, Instagram and Facebook.']),
+      job('Founder and Full-Stack Engineer', 'Korrect Jobs', 'December 2026 to present', [
+    'Built and launched korrectjobs.com, a free job board for applicants across Africa that never charges job seekers.']),
+      job('Freelance Full-Stack Developer', 'DrFix (client)', 'December 2026 to present', [
+    'Building a Paystack online store and back office for a Lagos gadget retailer: signed webhooks, server-side pricing, stock ledger and staff roles; in staging.']),
       job('Co-Founder and Lead Full-Stack Engineer', 'Korrect Cars', 'March 2025 to present', [
     'Co-founded a Nigerian car marketplace with three ways to buy: direct purchase, peer-to-peer swap and instalments.',
     'Lead product and engineering: development, database design, hosting, SEO and analytics.']),
