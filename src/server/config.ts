@@ -110,7 +110,7 @@ const DEV_DEFAULTS = {
 } as const;
 
 /** The site's Google Analytics 4 property (public: it appears in every page). */
-const SITE_GA_ID = 'G-G6JWK7XX3G';
+const SITE_GA_ID = 'G-21SC6VB7ML';
 
 type Parsed = z.infer<typeof schema>;
 export type Config = Omit<Parsed, keyof typeof DEV_DEFAULTS> & {
