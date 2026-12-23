@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
+import { clientIp, rateKey } from '../lib/client-ip.ts';
 import { z } from 'zod';
 import type { Ctx } from '../services/context.ts';
 import {
@@ -45,6 +46,7 @@ const limiter = (windowMs: number, limit: number) =>
     limit,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
+    keyGenerator: rateKey,
     handler: (_req, _res, next) => next(tooMany()),
   });
 
@@ -89,7 +91,7 @@ export function apiRouter(ctx: Ctx): express.Router {
     '/contact',
     limiter(15 * 60_000, 5),
     handler(async (req, res) => {
-      const result = await submitContact(ctx, req.body, req.ip ?? '0.0.0.0');
+      const result = await submitContact(ctx, req.body, clientIp(req));
       void result; // bots tripping the honeypot get the same answer as people
       ok(res, { received: true }, 202);
     }),
