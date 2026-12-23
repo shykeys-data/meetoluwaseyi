@@ -321,3 +321,31 @@ describe('page speed', () => {
     expect(cacheControlFor('/app/dist/client/favicon.svg')).toBe('public, max-age=3600');
   });
 });
+
+describe('clientIp behind Cloudflare', () => {
+  const fake = (ip: string, cf?: string) =>
+    ({
+      ip,
+      get: (h: string) => (h.toLowerCase() === 'cf-connecting-ip' ? cf : undefined),
+    }) as unknown as import('express').Request;
+
+  it('uses CF-Connecting-IP when the request came from a Cloudflare edge', async () => {
+    const { clientIp } = await import('../src/server/lib/client-ip.ts');
+    expect(clientIp(fake('172.67.165.42', '41.58.10.20'))).toBe('41.58.10.20');
+    expect(clientIp(fake('2606:4700:3030::1', '2c0f:2a80::5'))).toBe('2c0f:2a80::5');
+  });
+
+  it('ignores the header from anywhere else, so it cannot be spoofed', async () => {
+    const { clientIp } = await import('../src/server/lib/client-ip.ts');
+    expect(clientIp(fake('66.249.68.2', '1.2.3.4'))).toBe('66.249.68.2');
+    expect(clientIp(fake('172.67.165.42', 'not-an-ip'))).toBe('172.67.165.42');
+    expect(clientIp(fake('172.67.165.42'))).toBe('172.67.165.42');
+  });
+
+  it('gives visitors behind the same edge separate rate-limit keys', async () => {
+    const { rateKey } = await import('../src/server/lib/client-ip.ts');
+    expect(rateKey(fake('104.21.11.50', '41.58.10.20'))).not.toBe(
+      rateKey(fake('104.21.11.50', '102.89.3.7')),
+    );
+  });
+});

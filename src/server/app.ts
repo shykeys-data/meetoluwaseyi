@@ -1,6 +1,7 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import { rateKey } from './lib/client-ip.ts';
 import { randomBytes, randomUUID } from 'node:crypto';
 import type { Ctx } from './services/context.ts';
 import type { DocumentRenderer } from './render.ts';
@@ -40,7 +41,7 @@ export function createApp({ ctx, renderer, assets = [] }: AppDeps): express.Expr
   const { config, log } = ctx;
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 1); // one proxy hop: the host's web server (and Cloudflare in front of it)
+  app.set('trust proxy', 1); // one proxy hop: the host's web server. Cloudflare's visitor IP is read in lib/client-ip.ts.
 
   // Request id + one access log line per request (no IPs, no bodies).
   app.use((req, res, next) => {
@@ -145,6 +146,7 @@ export function createApp({ ctx, renderer, assets = [] }: AppDeps): express.Expr
       limit: 300,
       standardHeaders: 'draft-8',
       legacyHeaders: false,
+      keyGenerator: rateKey,
       handler: (_q, _s, next) => next(tooMany()),
     }),
   );

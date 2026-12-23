@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
+import { clientIp, rateKey } from '../lib/client-ip.ts';
 import type { Ctx } from '../services/context.ts';
 import type { DocumentRenderer } from '../render.ts';
 import { getProfile, listPublishedProjects, findProjectBySlug } from '../services/content.ts';
@@ -144,10 +145,16 @@ export function pagesRouter(ctx: Ctx, renderer: DocumentRenderer): express.Route
   // ---------- Contact without JavaScript: a real form post that lands on a thank-you page ----------
   r.post(
     '/contact',
-    rateLimit({ windowMs: 15 * 60_000, limit: 5, standardHeaders: 'draft-8', legacyHeaders: false }),
+    rateLimit({
+      windowMs: 15 * 60_000,
+      limit: 5,
+      standardHeaders: 'draft-8',
+      legacyHeaders: false,
+      keyGenerator: rateKey,
+    }),
     handler(async (req, res) => {
       try {
-        await submitContact(ctx, req.body, req.ip ?? '0.0.0.0');
+        await submitContact(ctx, req.body, clientIp(req));
         res.redirect(303, '/contact/thanks');
       } catch (err) {
         if (!(err instanceof HttpError) || err.status >= 500) throw err;
