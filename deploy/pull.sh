@@ -29,10 +29,18 @@ WORK="$HOME/deploy/work-$ENVNAME"
 mkdir -p "$WORK"
 cd "$WORK"
 
+CUR="$(cat "$APP_DIR/VERSION" 2>/dev/null || echo none)"
+# Ask for the version first: a few bytes, instead of downloading 10 MB every 5 minutes, which kept hitting the
+# hosting account's disk limit. If GitHub doesn't answer, carry on and let the full download decide.
+LATEST="$(curl -fsSL --max-time 20 "https://raw.githubusercontent.com/$REPO/deploy/$ENVNAME/VERSION" || true)"
+if [ -n "$LATEST" ]; then
+  if [ "$LATEST" = "$CUR" ]; then exit 0; fi
+  if [ "$LATEST" = "$(cat "$WORK/failed" 2>/dev/null)" ]; then exit 0; fi
+fi
+
 curl -fsSL --max-time 60 -o release.tgz "https://codeload.github.com/$REPO/tar.gz/refs/heads/deploy/$ENVNAME"
 rm -rf incoming && mkdir incoming && tar -xzf release.tgz -C incoming --strip-components=1
 NEW="$(cat incoming/VERSION)"
-CUR="$(cat "$APP_DIR/VERSION" 2>/dev/null || echo none)"
 [ "$NEW" = "$CUR" ] && exit 0
 # A release that already failed and was rolled back is skipped until a newer one arrives.
 [ "$NEW" = "$(cat "$WORK/failed" 2>/dev/null)" ] && exit 0
