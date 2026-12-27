@@ -58,7 +58,8 @@ describe('deploy/pull.sh', () => {
     put(
       join(home, 'bin/curl'),
       `#!/bin/bash\nfor a in "$@"; do [ "$p" = -o ] && out="$a"; p="$a"; done\n` +
-        `if [ -n "$out" ]; then cp "$HOME/release.tgz" "$out"; else ! grep -q bad "$APP_DIR/dist/server/index.js"; fi\n`,
+        `case "$p" in *raw.githubusercontent*) [ -z "$RAW_DOWN" ] && cat "$HOME/src/release/VERSION"; exit;; esac\n` +
+        `if [ -n "$out" ]; then echo x >> "$HOME/downloads"; cp "$HOME/release.tgz" "$out"; else ! grep -q bad "$APP_DIR/dist/server/index.js"; fi\n`,
     );
     put(join(home, 'bin/npm'), '#!/bin/bash\n[ -z "$NPM_FAILS" ]\n');
     put(join(home, 'bin/sleep'), '#!/bin/bash\n');
@@ -72,6 +73,14 @@ describe('deploy/pull.sh', () => {
     expect(read(join(app, 'VERSION'))).toBe('v2');
     expect(readdirSync(join(app, 'dist/client/assets')).sort()).toEqual(['app-v1.js', 'app-v2.js']);
     expect(existsSync(join(app, 'tmp/restart.txt'))).toBe(true);
+  });
+
+  it('downloads a release only when the version changed', () => {
+    expect(deploy('v1')).toBe(0);
+    expect(existsSync(join(home, 'downloads'))).toBe(false);
+    expect(deploy('v2', { RAW_DOWN: '1' })).toBe(0);
+    expect(running()).toBe('v2');
+    expect(read(join(home, 'downloads'))).toBe('x');
   });
 
   it('rolls back an unhealthy release and does not try it again', () => {
