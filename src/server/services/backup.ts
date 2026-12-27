@@ -37,7 +37,8 @@ export async function dump(db: Db, kind: Dump['kind']): Promise<Dump> {
       // Every value is read as text and goes back in as text, so nothing is rounded or reformatted.
       const [rows] = await conn.query<RowDataPacket[]>({
         sql: `SELECT * FROM \`${name}\` ORDER BY 1`,
-        typeCast: (field) => field.string(),
+        // utf8 is stated because MySQL labels JSON columns as binary, which garbles ’, ₦ and ọ.
+        typeCast: (field) => field.string('utf8'),
       });
       tables[name] = rows.map((r) => ({ ...r }) as Row);
     }

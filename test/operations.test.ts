@@ -106,6 +106,8 @@ describe.skipIf(!url)('backups, daily jobs and sign-in codes', () => {
     await upsertAdmin(ctx, 'admin@example.com', 'a-long-password-1');
     await addMessage('Ẹ káàárọ̀! "quotes", back\\slash,\nnew line and 🚗');
     const before = await dump(db, 'full');
+    expect(before.tables.profile![0]!.data).toContain('I’ve built'); // a JSON column
+    expect(before.tables.projects!.map((p) => p.mark)).toContain('₦ ⇄ $');
     const file = await saveFullBackup(ctx, dir);
 
     await db.query('DELETE FROM messages');
