@@ -5,7 +5,6 @@ import { z } from 'zod';
 import type { Ctx } from '../services/context.ts';
 import {
   getProfile,
-  listPublishedProjects,
   findProjectBySlug,
   listAllProjects,
   getProjectById,
@@ -33,6 +32,7 @@ import {
   SESSION_DAYS,
 } from '../services/auth.ts';
 import { signCloudinaryUpload, purgeUrls, syncGithub } from '../services/integrations.ts';
+import type { PublicContent } from '../services/public-content.ts';
 import { ping } from '../db/pool.ts';
 import { forbidden, handler, notFound, parse, tooMany, unauthorized } from '../lib/http.ts';
 import { readCookies, setCookie } from '../lib/cookies.ts';
@@ -52,7 +52,7 @@ const limiter = (windowMs: number, limit: number) =>
 
 const IdParam = z.coerce.number().int().positive();
 
-export function apiRouter(ctx: Ctx): express.Router {
+export function apiRouter(ctx: Ctx, content: PublicContent): express.Router {
   const r = express.Router();
   const secure = !ctx.config.isDev;
 
@@ -60,9 +60,8 @@ export function apiRouter(ctx: Ctx): express.Router {
   r.get(
     '/profile',
     handler(async (_req, res) => {
+      const profile = await content.profile();
       res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
-      const profile = await getProfile(ctx.db);
-      if (!profile) throw notFound();
       ok(res, profile);
     }),
   );
@@ -70,8 +69,9 @@ export function apiRouter(ctx: Ctx): express.Router {
   r.get(
     '/projects',
     handler(async (_req, res) => {
+      const projects = await content.projects();
       res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
-      ok(res, await listPublishedProjects(ctx.db));
+      ok(res, projects);
     }),
   );
 
@@ -168,6 +168,7 @@ export function apiRouter(ctx: Ctx): express.Router {
     handler(async (req, res) => {
       const profile = parse(ProfileSchema, req.body);
       await saveProfile(ctx.db, profile);
+      content.expire();
       await purgeUrls(ctx, ['/', '/about', '/writing', '/llms.txt']);
       ctx.log.info('profile updated', { adminId: res.locals.admin.id });
       ok(res, profile);
@@ -182,6 +183,7 @@ export function apiRouter(ctx: Ctx): express.Router {
     '/projects',
     handler(async (req, res) => {
       const id = await createProject(ctx.db, req.body);
+      content.expire();
       const p = await getProjectById(ctx.db, id);
       await purgeUrls(ctx, ['/', '/work', `/work/${p.slug}`, '/sitemap.xml']);
       ok(res, p, 201);
@@ -193,6 +195,7 @@ export function apiRouter(ctx: Ctx): express.Router {
       const id = parse(IdParam, req.params.id);
       const before = await getProjectById(ctx.db, id);
       await updateProject(ctx.db, id, req.body);
+      content.expire();
       const p = await getProjectById(ctx.db, id);
       await purgeUrls(ctx, ['/', '/work', `/work/${before.slug}`, `/work/${p.slug}`, '/sitemap.xml']);
       ok(res, p);
@@ -203,6 +206,7 @@ export function apiRouter(ctx: Ctx): express.Router {
     handler(async (req, res) => {
       const ids = parse(z.object({ ids: z.array(z.number().int().positive()).max(500) }), req.body).ids;
       await reorderProjects(ctx.db, ids);
+      content.expire();
       await purgeUrls(ctx, ['/', '/work']);
       ok(res, { reordered: ids.length });
     }),
@@ -213,6 +217,7 @@ export function apiRouter(ctx: Ctx): express.Router {
       const id = parse(IdParam, req.params.id);
       const p = await getProjectById(ctx.db, id);
       await deleteProject(ctx.db, id);
+      content.expire();
       await purgeUrls(ctx, ['/', '/work', `/work/${p.slug}`, '/sitemap.xml']);
       ok(res, { deleted: id });
     }),
@@ -264,6 +269,7 @@ export function apiRouter(ctx: Ctx): express.Router {
     limiter(60_000, 3),
     handler(async (_req, res) => {
       const result = await syncGithub(ctx);
+      content.expire();
       if (result.created || result.updated) await purgeUrls(ctx, ['/', '/work', '/sitemap.xml']);
       ok(res, result);
     }),

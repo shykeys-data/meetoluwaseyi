@@ -3,7 +3,8 @@ import rateLimit from 'express-rate-limit';
 import { clientIp, rateKey } from '../lib/client-ip.ts';
 import type { Ctx } from '../services/context.ts';
 import type { DocumentRenderer } from '../render.ts';
-import { getProfile, listPublishedProjects, findProjectBySlug } from '../services/content.ts';
+import { findProjectBySlug, type SlugLookup } from '../services/content.ts';
+import type { PublicContent } from '../services/public-content.ts';
 import { submitContact } from '../services/messages.ts';
 import { HttpError, handler } from '../lib/http.ts';
 import { readCookies, setCookie, isBot } from '../lib/cookies.ts';
@@ -26,7 +27,7 @@ const STATIC: Record<string, RouteName> = {
   '/privacy': 'privacy',
 };
 
-export function pagesRouter(ctx: Ctx, renderer: DocumentRenderer): express.Router {
+export function pagesRouter(ctx: Ctx, renderer: DocumentRenderer, content: PublicContent): express.Router {
   const r = express.Router();
   const secure = !ctx.config.isDev;
   const site = ctx.config.SITE_URL;
@@ -40,17 +41,17 @@ export function pagesRouter(ctx: Ctx, renderer: DocumentRenderer): express.Route
   r.get(
     '/sitemap.xml',
     handler(async (_req, res) => {
+      const xml = sitemapXml(site, await content.projects());
       res.type('application/xml').setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600');
-      res.send(sitemapXml(site, await listPublishedProjects(ctx.db)));
+      res.send(xml);
     }),
   );
   r.get(
     '/llms.txt',
     handler(async (_req, res) => {
-      const profile = await getProfile(ctx.db);
-      if (!profile) return res.status(503).type('text/plain').send('Content is not loaded yet.');
+      const text = llmsTxt(site, await content.profile(), await content.projects());
       res.type('text/plain').setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600');
-      res.send(llmsTxt(site, profile, await listPublishedProjects(ctx.db)));
+      res.send(text);
     }),
   );
 
@@ -81,8 +82,7 @@ export function pagesRouter(ctx: Ctx, renderer: DocumentRenderer): express.Route
   });
 
   async function base(req: Request, route: RouteName): Promise<PageData> {
-    const [profile, projects] = await Promise.all([getProfile(ctx.db), listPublishedProjects(ctx.db)]);
-    if (!profile) throw new HttpError(503, 'not_ready', 'Content is not loaded yet. Run the seed.');
+    const [profile, projects] = await Promise.all([content.profile(), content.projects()]);
     const cookies = readCookies(req);
     const mode: Mode = parseMode(cookies[COOKIES.mode]) ?? 'serious';
     const forced = req.query.intro === '1';
@@ -116,7 +116,7 @@ export function pagesRouter(ctx: Ctx, renderer: DocumentRenderer): express.Route
   r.get(
     '/cv',
     handler(async (_req, res) => {
-      const profile = await getProfile(ctx.db);
+      const profile = await content.profile().catch(() => null);
       res.redirect(302, profile?.links.cv || BUNDLED_CV);
     }),
   );
@@ -125,7 +125,9 @@ export function pagesRouter(ctx: Ctx, renderer: DocumentRenderer): express.Route
   r.get(
     '/work/:slug',
     handler(async (req, res) => {
-      const found = await findProjectBySlug(ctx.db, String(req.params.slug));
+      const slug = String(req.params.slug);
+      const listed = (await content.projects()).find((p) => p.slug === slug);
+      const found: SlugLookup = listed ? { project: listed } : await findProjectBySlug(ctx.db, slug);
       if (found && 'redirectTo' in found) return res.redirect(301, `/work/${found.redirectTo}`);
       const data = await base(req, 'project');
       if (!found || !found.project.caseStudy) return send(res, { ...data, route: 'notfound' }, 404);

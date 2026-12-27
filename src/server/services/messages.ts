@@ -38,11 +38,14 @@ export async function verifyTurnstile(ctx: Ctx, token: string | undefined, ip: s
       { method: 'POST', body: new URLSearchParams({ secret, response: token, remoteip: ip }) },
       8000,
     );
+    if (res.status >= 500) throw new Error(`Turnstile ${res.status}`);
     const body = (await res.json()) as { success?: boolean };
     return body.success === true;
   } catch (err) {
-    ctx.log.warn('turnstile check failed', { err });
-    return false;
+    // Cloudflare's checker is down, not the visitor's fault. Let the message in: the hidden field and the
+    // rate limits still stop most spam, and a lost client costs more than a spam message.
+    ctx.log.warn('turnstile not answering, message accepted without it', { err });
+    return true;
   }
 }
 
@@ -193,4 +196,38 @@ export async function purgeOldMessages(ctx: Ctx): Promise<number> {
     'DELETE FROM messages WHERE created_at < (UTC_TIMESTAMP() - INTERVAL 24 MONTH)',
   );
   return res.affectedRows;
+}
+
+/**
+ * Sends alerts that never went out because the site restarted at the wrong moment. A message is picked up once:
+ * the UPDATE claims it, so two copies of the app can't both send it. Five minutes is longer than a normal alert
+ * can take with its retries, so one still being sent is left alone.
+ */
+export async function resendPendingAlerts(ctx: Ctx): Promise<number> {
+  const waiting = `(notify_email = 'pending' OR notify_whatsapp = 'pending' OR notify_telegram = 'pending')
+     AND notify_error IS NULL
+     AND created_at BETWEEN NOW() - INTERVAL 7 DAY AND NOW() - INTERVAL 5 MINUTE`;
+  const [rows] = await ctx.db.execute<RowDataPacket[]>(
+    `SELECT id, name, email, intent, body, source FROM messages WHERE ${waiting} ORDER BY id LIMIT 20`,
+  );
+  let sent = 0;
+  for (const r of rows) {
+    const id = Number(r.id);
+    const [claim] = await ctx.db.execute<ResultSetHeader>(
+      `UPDATE messages SET notify_error = 'resending after a restart' WHERE id = ? AND ${waiting}`,
+      [id],
+    );
+    if (claim.affectedRows !== 1) continue;
+    await notifyNewMessage(ctx, {
+      id,
+      name: String(r.name),
+      email: String(r.email),
+      intent: r.intent as ContactInput['intent'],
+      message: String(r.body),
+      source: r.source as ContactInput['source'],
+    });
+    sent++;
+  }
+  if (sent) ctx.log.info('alerts resent after a restart', { count: sent });
+  return sent;
 }
