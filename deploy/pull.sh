@@ -9,7 +9,7 @@
 # itself on start), checks health, and rolls back to the last healthy release if anything fails.
 # /readyz only answers 200 when the database works and the home page renders.
 #
-# This file runs from $HOME/deploy on the server. Copy it there by hand when it changes.
+# The server's cron job fetches the newest copy of this file into $HOME/deploy before each run.
 set -euo pipefail
 
 ENVNAME="${1:?usage: pull.sh staging|production}"

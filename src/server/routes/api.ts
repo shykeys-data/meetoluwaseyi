@@ -1,5 +1,5 @@
 import express, { type Request, type Response } from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { clientIp, rateKey } from '../lib/client-ip.ts';
 import { z } from 'zod';
 import type { Ctx } from '../services/context.ts';

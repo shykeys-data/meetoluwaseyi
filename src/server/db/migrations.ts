@@ -181,6 +181,33 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
          AND EXISTS (SELECT 1 FROM projects WHERE slug = 'korrect-cars')`,
     ],
   },
+  {
+    // This website and the DrFix store get their own cards on the Work page. Each is added once, and only to a
+    // database that already has launch content (a fresh one gets them from the seed).
+    id: '009_site_and_drfix_cards',
+    statements: [
+      `INSERT INTO projects (slug, title, pillars, summary, cover, mark, stack, links, featured, sort_order, status, hidden, case_study)
+       SELECT 'meetoluwaseyi-com', 'meetoluwaseyi.com', JSON_ARRAY('ventures'),
+         'This website: server-rendered React with an Express API and MySQL, in two moods on one address. Every release is tested first and rolled back if a health check fails.',
+         NULL, 'Two moods',
+         JSON_ARRAY('React 19', 'TypeScript', 'Express 5', 'MySQL', 'Vite', 'Playwright'),
+         JSON_OBJECT('live', 'https://www.meetoluwaseyi.com', 'repo', 'https://github.com/shykeys-data/meetoluwaseyi'),
+         0, 45, 'published', 0, NULL
+       FROM DUAL
+       WHERE NOT EXISTS (SELECT 1 FROM projects WHERE slug = 'meetoluwaseyi-com')
+         AND EXISTS (SELECT 1 FROM projects WHERE slug = 'korrect-cars')`,
+      `INSERT INTO projects (slug, title, pillars, summary, cover, mark, stack, links, featured, sort_order, status, hidden, case_study)
+       SELECT 'drfix', 'DrFix', JSON_ARRAY('ventures'),
+         'An online store and back office for a Lagos gadget retailer: Paystack payments, prices checked on the server, a stock ledger and staff roles. Client project, in staging.',
+         NULL, 'Gadgets, sorted',
+         JSON_ARRAY('React', 'Node.js', 'Express', 'MySQL', 'Paystack'),
+         JSON_OBJECT('repo', 'https://github.com/shykeys-data/drfix-web'),
+         0, 47, 'published', 0, NULL
+       FROM DUAL
+       WHERE NOT EXISTS (SELECT 1 FROM projects WHERE slug = 'drfix')
+         AND EXISTS (SELECT 1 FROM projects WHERE slug = 'korrect-cars')`,
+    ],
+  },
 ];
 
 /** Nested REPLACE() calls for a text migration. Values are fixed strings written here, never user input. */
