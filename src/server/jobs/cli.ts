@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { loadConfig, loadDotEnv } from '../config.ts';
@@ -8,12 +9,14 @@ import { createLogger } from '../lib/log.ts';
 import { upsertAdmin } from '../services/auth.ts';
 import { syncGithub } from '../services/integrations.ts';
 import { purgeOldMessages } from '../services/messages.ts';
+import { open, restore, saveFullBackup } from '../services/backup.ts';
 import { totpUri } from '../lib/crypto.ts';
 import type { Ctx } from '../services/context.ts';
 
 /**
  * One entry point for maintenance, run by hand or by the host's cron jobs:
  *   node dist/jobs/cli.js migrate | seed [--force] | create-admin | github-sync | daily | check
+ *   backup [folder] | restore <file> [--force]
  */
 async function run() {
   const [cmd = 'help', ...args] = process.argv.slice(2);
@@ -57,9 +60,22 @@ async function run() {
         console.log(JSON.stringify({ purgedMessages: purged, github: sync }));
         break;
       }
+      case 'backup':
+        console.log(`saved ${await saveFullBackup(ctx, resolve(process.cwd(), args[0] ?? 'backups'))}`);
+        break;
+      case 'restore': {
+        const file = args.find((a) => !a.startsWith('--'));
+        if (!file) throw new Error('Which file? Usage: restore <file> [--force]');
+        if (config.isProd && !args.includes('--force'))
+          throw new Error('This replaces the live content. Add --force if you are sure.');
+        const data = open(await readFile(file), config.SESSION_SECRET);
+        await migrate(db, () => {});
+        console.log(`restored the ${data.kind} backup from ${data.createdAt}:`, await restore(db, data));
+        break;
+      }
       default:
         console.log(
-          'Commands: check | migrate | seed [--force] | create-admin [email] | github-sync | daily',
+          'Commands: check | migrate | seed [--force] | create-admin [email] | github-sync | daily | backup [folder] | restore <file> [--force]',
         );
     }
   } finally {

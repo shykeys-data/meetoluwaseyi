@@ -7,13 +7,13 @@ import {
   DUMMY_HASH,
   encrypt,
   hashPassword,
+  matchTotp,
   newTotpSecret,
   randomToken,
   totpUri,
   sign,
   unsign,
   verifyPassword,
-  verifyTotp,
 } from '../lib/crypto.ts';
 import { HttpError, parse } from '../lib/http.ts';
 import { sendEmail } from './notify.ts';
@@ -95,16 +95,23 @@ export async function login(ctx: Ctx, raw: unknown): Promise<LoginResult> {
   }
   const passOk = await verifyPassword(input.password, String(a.password_hash));
   const enrolled = Boolean(a.totp_enabled) && Boolean(a.totp_secret_enc);
-  let codeOk = false;
+  let step: number | null = null;
   if (enrolled && input.totp) {
     try {
-      codeOk = verifyTotp(
-        decrypt(String(a.totp_secret_enc), keys(ctx.config.SESSION_SECRET).totp),
-        input.totp,
-      );
+      step = matchTotp(decrypt(String(a.totp_secret_enc), keys(ctx.config.SESSION_SECRET).totp), input.totp);
     } catch {
-      codeOk = false;
+      step = null;
     }
+  }
+  // Each code works once. The UPDATE only succeeds for a newer code than the last accepted one, so a code seen
+  // over someone's shoulder, or sent twice at the same moment, can't open a second session.
+  let codeOk = false;
+  if (passOk && step !== null) {
+    const [used] = await ctx.db.execute<ResultSetHeader>(
+      'UPDATE admins SET totp_last_step = ? WHERE id = ? AND totp_last_step < ?',
+      [step, a.id, step],
+    );
+    codeOk = used.affectedRows === 1;
   }
   // First sign-in: the password is right but 2FA isn't set up yet. Hand back a secret to enrol;
   // no session is issued until a code from the authenticator app confirms it (confirmTotp).
@@ -174,16 +181,20 @@ export async function confirmTotp(ctx: Ctx, raw: unknown): Promise<{ cookie: str
   const a = rows[0];
   if (!a || a.totp_enabled || !a.totp_secret_enc)
     throw new HttpError(401, 'setup_expired', 'Sign in again to restart.');
-  const ok = verifyTotp(decrypt(String(a.totp_secret_enc), keys(ctx.config.SESSION_SECRET).totp), input.totp);
-  if (!ok)
+  const step = matchTotp(
+    decrypt(String(a.totp_secret_enc), keys(ctx.config.SESSION_SECRET).totp),
+    input.totp,
+  );
+  if (step === null)
     throw new HttpError(
       401,
       'invalid_login',
       'That code isn’t right. Check the time on your phone and try the newest code.',
     );
-  await ctx.db.execute('UPDATE admins SET totp_enabled = 1, last_login_at = UTC_TIMESTAMP() WHERE id = ?', [
-    a.id,
-  ]);
+  await ctx.db.execute(
+    'UPDATE admins SET totp_enabled = 1, totp_last_step = ?, last_login_at = UTC_TIMESTAMP() WHERE id = ?',
+    [step, a.id],
+  );
   ctx.log.info('2fa enrolled', { adminId: a.id });
   sendLoginAlert(ctx, String(a.email));
   return issueSession(ctx, Number(a.id), Number(a.session_version));
@@ -224,7 +235,7 @@ export async function upsertAdmin(
   await ctx.db.execute<ResultSetHeader>(
     `INSERT INTO admins (email, password_hash, totp_secret_enc, totp_enabled) VALUES (?, ?, ?, 1)
      ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash), totp_secret_enc = VALUES(totp_secret_enc),
-       totp_enabled = 1, failed_logins = 0, locked_until = NULL, session_version = session_version + 1`,
+       totp_enabled = 1, totp_last_step = 0, failed_logins = 0, locked_until = NULL, session_version = session_version + 1`,
     [email.trim().toLowerCase(), hash, enc],
   );
   return { totpSecret };

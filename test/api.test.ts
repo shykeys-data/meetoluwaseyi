@@ -437,6 +437,7 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
     });
 
     it('pages the inbox newest-first and never sends IP hashes to the browser', async () => {
+      await db.execute('UPDATE admins SET totp_last_step = 0'); // the same code was used in an earlier test
       const r = await login({ email, password, totp: code() }, '192.0.2.11');
       expect(r.status).toBe(200);
       const cookie = r.headers

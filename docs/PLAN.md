@@ -20,7 +20,8 @@ content; refuses production without `--force`.
 
 - [x] Duplicate slug and bad email rejected (tests)
 - [x] Seed twice gives identical results (test)
-- [ ] Backup restore drill on staging (JetBackup, monthly)
+- [x] Daily backup, and a restore drill in the tests (ADR-0008)
+- [ ] Restore drill by hand on the VPS
 
 ## Phase 3 · Backend API
 
@@ -63,7 +64,7 @@ with automatic rollback (ADR-0003), RUNBOOK.md.
 
 - [ ] securityheaders.com A+, Mozilla Observatory A, SSL Labs A+ (after DNS on Cloudflare)
 - [ ] UptimeRobot on `/healthz` and `/readyz`
-- [ ] Sentry (optional, needs a DSN)
+- [x] Errors alert Oluwaseyi on Telegram (ADR-0008), so Sentry isn't needed
 
 ## Needs Oluwaseyi
 

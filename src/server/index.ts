@@ -6,6 +6,9 @@ import { loadConfig, loadDotEnv, ConfigError } from './config.ts';
 import { createDb } from './db/pool.ts';
 import { keepPreparing, prepareDatabase } from './db/setup.ts';
 import { resendPendingAlerts } from './services/messages.ts';
+import { runMaintenance } from './services/maintenance.ts';
+import { sendTelegram } from './services/notify.ts';
+import { withErrorAlerts } from './lib/alerts.ts';
 import { createLogger } from './lib/log.ts';
 import { createApp } from './app.ts';
 import { createRenderer } from './render.ts';
@@ -41,12 +44,14 @@ async function main() {
     if (off.length) log.warn('features off until their keys are set', { missing: off });
   }
   const ctx: Ctx = { db, config, log, fetch: globalThis.fetch };
+  if (!config.isDev && config.TELEGRAM_BOT_TOKEN && config.TELEGRAM_CHAT_ID)
+    ctx.log = withErrorAlerts(log, (text) => sendTelegram(ctx, text), new URL(config.SITE_URL).host);
 
   // If the database is down, the app still starts, keeps retrying the setup, and /readyz says it isn't ready.
   let prepared = false;
   await keepPreparing(
     () => prepareDatabase(ctx),
-    log,
+    ctx.log,
     () => {
       prepared = true;
       // Alerts cut off by a restart are sent now, then checked for every 10 minutes.
@@ -54,6 +59,15 @@ async function main() {
         void resendPendingAlerts(ctx).catch((err) => log.warn('resending alerts failed', { err }));
       resend();
       setInterval(resend, 10 * 60_000).unref();
+      // Daily jobs: due once a day, checked shortly after start and then every hour.
+      if (!config.isDev) {
+        const daily = () =>
+          void runMaintenance(ctx, resolve(root, 'backups')).catch((err) =>
+            ctx.log.error('daily jobs failed', { err }),
+          );
+        setTimeout(daily, 15_000).unref();
+        setInterval(daily, 60 * 60_000).unref();
+      }
     },
   );
 
@@ -101,7 +115,7 @@ async function main() {
   };
   process.on('SIGTERM', () => shutdown('SIGTERM'));
   process.on('SIGINT', () => shutdown('SIGINT'));
-  process.on('unhandledRejection', (err) => log.error('unhandled rejection', { err }));
+  process.on('unhandledRejection', (err) => ctx.log.error('unhandled rejection', { err }));
 }
 
 void main();

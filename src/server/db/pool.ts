@@ -22,6 +22,9 @@ export function createDb(url: string, opts: { queryTimeoutMs?: number } = {}): D
     multipleStatements: false,
     connectTimeout: 5_000,
   });
+  // Every connection works in UTC, whatever the database server's own clock is set to. Without this, saved
+  // times and the daily message limit drift by the server's offset.
+  pool.on('connection', (conn) => void conn.query("SET time_zone = '+00:00'"));
   return withTimeLimit(pool, opts.queryTimeoutMs ?? QUERY_TIMEOUT_MS);
 }
 

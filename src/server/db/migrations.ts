@@ -208,6 +208,13 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
          AND EXISTS (SELECT 1 FROM projects WHERE slug = 'korrect-cars')`,
     ],
   },
+  {
+    // A sign-in code works once: remember the 30-second step of the last one that was accepted.
+    id: '010_totp_single_use',
+    statements: [
+      'ALTER TABLE admins ADD COLUMN totp_last_step BIGINT UNSIGNED NOT NULL DEFAULT 0 AFTER totp_enabled',
+    ],
+  },
 ];
 
 /** Nested REPLACE() calls for a text migration. Values are fixed strings written here, never user input. */

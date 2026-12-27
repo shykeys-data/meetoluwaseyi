@@ -31,7 +31,7 @@ src/server      Express app, routes → services → SQL, jobs CLI
 src/web         React: pages (logic), mockup (views generated from the approved design), admin
 e2e             Playwright tests
 deploy          pull-based deploy script for the host
-docs            plan and architecture decisions (docs/adr)
+docs            system diagram (ARCHITECTURE.md), API contract, plan and decisions (docs/adr)
 ```
 
 See `docs/PLAN.md` for status and `RUNBOOK.md` for operations.

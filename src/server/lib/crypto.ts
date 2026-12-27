@@ -110,14 +110,19 @@ export function totpAt(secretB32: string, counter: number, digits = 6): string {
 
 /** Accepts the current 30-second window and one either side, to allow for clock drift. */
 export function verifyTotp(secretB32: string, code: string, now = Date.now()): boolean {
-  if (!/^\d{6}$/.test(code)) return false;
+  return matchTotp(secretB32, code, now) !== null;
+}
+
+/** Like verifyTotp, but says which 30-second step the code belongs to, so a used code can be refused later. */
+export function matchTotp(secretB32: string, code: string, now = Date.now()): number | null {
+  if (!/^\d{6}$/.test(code)) return null;
   const counter = Math.floor(now / 1000 / 30);
-  let ok = false;
+  let step: number | null = null;
   for (const d of [-1, 0, 1]) {
     const expected = Buffer.from(totpAt(secretB32, counter + d));
-    if (timingSafeEqual(expected, Buffer.from(code))) ok = true;
+    if (timingSafeEqual(expected, Buffer.from(code))) step = counter + d;
   }
-  return ok;
+  return step;
 }
 
 export function totpUri(secretB32: string, account: string, issuer = 'meetoluwaseyi.com'): string {

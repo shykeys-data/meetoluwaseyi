@@ -241,6 +241,7 @@ function Dashboard() {
   const [d, setD] = useState<{
     newMessages: number;
     dbOk: boolean;
+    lastDaily: { at: string; offsite: 'sent' | 'unchanged' | 'off' } | null;
     githubLastOk: { at: string } | null;
     githubLastError: { at: string; error: string } | null;
   } | null>(null);
@@ -259,6 +260,19 @@ function Dashboard() {
         <div className="card">
           <p className="big">{d.dbOk ? 'OK' : 'Down'}</p>
           <p>database</p>
+        </div>
+        <div className="card">
+          <p>{d.lastDaily ? `Last backup ${new Date(d.lastDaily.at).toLocaleString()}` : 'No backup yet'}</p>
+          {d.lastDaily && Date.now() - Date.parse(d.lastDaily.at) > 2 * 86_400_000 && (
+            <p className="error">That is more than two days ago. Check the app log.</p>
+          )}
+          {d.lastDaily && (
+            <p>
+              {d.lastDaily.offsite === 'off'
+                ? 'Kept on the server only.'
+                : 'A copy of the content is in your Telegram chat.'}
+            </p>
+          )}
         </div>
         <div className="card">
           <p>
