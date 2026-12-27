@@ -154,6 +154,7 @@ export function apiRouter(ctx: Ctx, content: PublicContent): express.Router {
         newMessages: await countNewMessages(ctx),
         githubLastOk: await getSetting(ctx.db, 'github_last_ok', null),
         githubLastError: await getSetting(ctx.db, 'github_last_error', null),
+        lastDaily: await getSetting(ctx.db, 'maintenance_last_ok', null),
         dbOk: await ping(ctx.db),
       });
     }),

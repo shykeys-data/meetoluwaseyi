@@ -266,8 +266,20 @@ paths:
                     type: object
                     properties:
                       newMessages: { type: integer, minimum: 0 }
-                      githubLastOk: { type: [string, 'null'] }
-                      githubLastError: { type: [string, 'null'] }
+                      githubLastOk:
+                        type: [object, 'null']
+                        properties: { at: { type: string } }
+                      githubLastError:
+                        type: [object, 'null']
+                        properties: { at: { type: string }, error: { type: string } }
+                      lastDaily:
+                        type: [object, 'null']
+                        description: Last good run of the daily jobs (message clean-up and backup)
+                        properties:
+                          at: { type: string }
+                          purged: { type: integer, minimum: 0 }
+                          backup: { type: boolean }
+                          offsite: { type: string, enum: [sent, unchanged, 'off'] }
                       dbOk: { type: boolean }
         '401': { $ref: '#/components/responses/Unauthorized' }
 

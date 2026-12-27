@@ -559,7 +559,8 @@ export class SimplePage extends InnerPage {
           <p>
             <strong>The contact form and playful chat</strong> store your name, email, the reason you picked
             and your message. They’re used only to reply to you, never shared or sold, and never added to a
-            mailing list. Messages are deleted automatically after 24 months.
+            mailing list. Messages are deleted automatically after 24 months, and from our backups within 14
+            days after that.
           </p>
           <p>
             <strong>Your IP address</strong> is never stored. A one-way, salted fingerprint of it is kept with

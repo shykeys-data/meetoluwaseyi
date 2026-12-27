@@ -10,7 +10,9 @@
 
 - Code: github.com/shykeys-data/meetoluwaseyi (`dev` = staging, version tags = production)
 - Host: genuss.ng control panel → Setup Node.js App (one app per environment)
-- Database: MySQL on the same host; backups by JetBackup
+- Database: MySQL on the same host
+- Backups: `backups/` in the app folder (every table, encrypted, 14 days) and the private Telegram chat
+  (site content only, sent when it changes)
 - Deploy log: `~/logs/deploy-<env>.log` on the host
 
 ## First launch of an environment
@@ -45,18 +47,27 @@ Production: once staging looks right, publish a GitHub release with a new tag (`
 
 ## Restore the database
 
-JetBackup → Database backups → pick a date → restore into the **staging** database first, check the site,
-then restore production. Monthly drill: restore last night's production backup into staging.
+The app backs itself up once a day; the admin dashboard shows the last good run.
+
+1. Pick a file: `backups/full-YYYY-MM-DD.bak`, or `site-content-….json.gz` from the Telegram chat.
+2. Try it on **staging** first: `node dist/jobs/cli.js restore <file>`, then look at the site. A full backup opens
+   only with the `SESSION_SECRET` it was made with.
+3. Production: the same command with `--force`. It replaces the tables in the file, all or nothing.
+
+These commands need a shell, which the current host doesn't offer; the VPS does. If the server is lost, the
+Telegram file brings the content back, `ADMIN_INITIAL_PASSWORD` creates a new admin, and past messages are in
+the alert emails. `npm test` runs a restore drill on every change; do one by hand on staging every month.
 
 ## Rotate a leaked key
 
 1. Create a new key at the provider (Resend, Meta, Cloudflare, Cloudinary).
 2. Update it in the Node.js app's environment variables, then restart the app.
 3. Revoke the old key. For SESSION_SECRET: changing it signs everyone out and needs the admin 2FA
-   re-enrolled (`node dist/jobs/cli.js create-admin`).
+   re-enrolled (`node dist/jobs/cli.js create-admin`). Older full backups then need the old value to open.
 
 ## Check alerts work
 
+- An error on the site sends one Telegram message at once, then at most one every 30 minutes.
 - Stop the staging app → UptimeRobot should alert within 5 minutes.
 - Send a test message on staging → email and WhatsApp arrive; a failed alert shows in the admin inbox.
 
@@ -66,5 +77,6 @@ then restore production. Monthly drill: restore last night's production backup i
 node dist/jobs/cli.js check          # config is valid
 node dist/jobs/cli.js migrate        # apply database changes (also runs on every start)
 node dist/jobs/cli.js create-admin   # create or reset the admin (prints the 2FA secret once)
+node dist/jobs/cli.js backup         # save a full backup now
 node dist/jobs/cli.js daily          # delete messages older than 24 months, sync GitHub
 ```
