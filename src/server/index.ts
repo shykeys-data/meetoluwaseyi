@@ -18,6 +18,8 @@ const root = resolve(here, '../..');
 const clientDir = resolve(root, 'dist/client');
 
 async function main() {
+  // A full disk or a closed log pipe must not stop the site: losing log lines is better than losing the pages.
+  for (const out of [process.stdout, process.stderr]) out.on('error', () => {});
   if (process.env.NODE_ENV !== 'production') loadDotEnv(resolve(root, '.env'));
   let config;
   try {
