@@ -6,7 +6,10 @@
 #
 # It downloads the latest built release from the public deploy/<env> branch, and only when the
 # version changed: installs runtime packages, restarts the app (which applies database migrations
-# itself on start), checks health, and rolls back to the previous release if the health check fails.
+# itself on start), checks health, and rolls back to the last healthy release if anything fails.
+# /readyz only answers 200 when the database works and the home page renders.
+#
+# This file runs from $HOME/deploy on the server. Copy it there by hand when it changes.
 set -euo pipefail
 
 ENVNAME="${1:?usage: pull.sh staging|production}"
@@ -34,46 +37,87 @@ CUR="$(cat "$APP_DIR/VERSION" 2>/dev/null || echo none)"
 # A release that already failed and was rolled back is skipped until a newer one arrives.
 [ "$NEW" = "$(cat "$WORK/failed" 2>/dev/null)" ] && exit 0
 
-echo "$(date -u +%FT%TZ) deploying $ENVNAME $CUR -> $NEW"
-# Keep the current release so we can roll back.
-rm -rf previous && mkdir previous
-for f in dist app.cjs package.json package-lock.json VERSION; do
-  [ -e "$APP_DIR/$f" ] && cp -a "$APP_DIR/$f" previous/
-done
-
-# Swap in the new files (node_modules is managed by the host's Node.js app and left alone).
-# VERSION is written only after the health check passes, so a failed or interrupted deploy is retried.
-rm -rf "$APP_DIR/dist"
-cp -a incoming/dist incoming/app.cjs incoming/package.json incoming/package-lock.json "$APP_DIR/"
+say() { echo "$(date -u +%FT%TZ) $*"; }
 
 # The host's activate script reads variables that may be unset, so relax strict mode while loading it.
 set +u
 # shellcheck source=/dev/null
 source "$VENV"
 set -u
-cd "$APP_DIR"
-# The host links node_modules into the app's virtual environment, so install in place (no npm ci).
-npm install --omit=dev --no-audit --no-fund
-mkdir -p tmp && touch tmp/restart.txt
 
-ok=0
-for i in $(seq 1 20); do
-  sleep 3
-  if curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null; then ok=1; break; fi
-done
-if [ "$ok" = 1 ]; then
+# The host links node_modules into the app's virtual environment, so install in place (no npm ci).
+install_packages() { (cd "$APP_DIR" && npm install --omit=dev --no-audit --no-fund); }
+restart() { mkdir -p "$APP_DIR/tmp" && touch "$APP_DIR/tmp/restart.txt"; }
+healthy() {
+  for _ in $(seq 1 20); do
+    sleep 3
+    if curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null; then return 0; fi
+  done
+  return 1
+}
+# Puts a built dist folder in place in one step. Files that visitors' open pages still ask for (names contain
+# a hash) are carried over from the release being replaced for 30 days, so those pages keep working.
+put_dist() {
+  rm -rf "$APP_DIR/dist.new" "$APP_DIR/dist.old"
+  cp -a "$1" "$APP_DIR/dist.new"
+  if [ -d "$APP_DIR/dist/client/assets" ] && [ -d "$APP_DIR/dist.new/client/assets" ]; then
+    find "$APP_DIR/dist/client/assets" -maxdepth 1 -type f -mtime -30 \
+      -exec cp -np -t "$APP_DIR/dist.new/client/assets" {} + 2>/dev/null || true
+  fi
+  if [ -d "$APP_DIR/dist" ]; then mv "$APP_DIR/dist" "$APP_DIR/dist.old"; fi
+  mv "$APP_DIR/dist.new" "$APP_DIR/dist"
+  rm -rf "$APP_DIR/dist.old"
+}
+roll_back() {
+  if [ ! -d previous/dist ]; then
+    say "no healthy release to roll back to"
+    return 0
+  fi
+  say "rolling back to $(cat previous/VERSION 2>/dev/null || echo 'the last healthy release')"
+  put_dist previous/dist
+  for f in app.cjs package.json package-lock.json VERSION; do
+    if [ -e "previous/$f" ]; then cp -a "previous/$f" "$APP_DIR/"; fi
+  done
+  install_packages || say "npm install failed during the rollback"
+  restart
+  rm -f unfinished
+}
+
+say "deploying $ENVNAME $CUR -> $NEW"
+
+# "previous" is always the last release that passed its health check. The "unfinished" marker means an earlier
+# deploy stopped half way: the app folder then holds a mix of releases, and must not replace that copy.
+if [ ! -e unfinished ]; then
+  rm -rf previous.new && mkdir previous.new
+  for f in dist app.cjs package.json package-lock.json VERSION; do
+    if [ -e "$APP_DIR/$f" ]; then cp -a "$APP_DIR/$f" previous.new/; fi
+  done
+  rm -rf previous && mv previous.new previous
+fi
+echo "$NEW" > unfinished
+
+# Swap in the new files (node_modules is managed by the host's Node.js app and left alone).
+# VERSION is written only after the health check passes, so a failed or interrupted deploy is retried.
+put_dist incoming/dist
+cp -a incoming/app.cjs incoming/package.json incoming/package-lock.json "$APP_DIR/"
+
+if ! install_packages; then
+  # Usually the network, not the release: go back to the healthy one and try again on the next run.
+  say "npm install failed on $NEW"
+  roll_back
+  exit 1
+fi
+restart
+if healthy; then
   echo "$NEW" > "$APP_DIR/VERSION"
-  echo "$(date -u +%FT%TZ) $ENVNAME is healthy on $NEW"
+  rm -f unfinished
+  say "$ENVNAME is healthy on $NEW"
   exit 0
 fi
 
-echo "$(date -u +%FT%TZ) health check failed on $NEW"
-if [ -e "$WORK/previous/dist" ]; then
-  echo "$(date -u +%FT%TZ) rolling back to $CUR"
-  rm -rf "$APP_DIR/dist"
-  cp -a "$WORK/previous/." "$APP_DIR/"
-  npm install --omit=dev --no-audit --no-fund
-  touch tmp/restart.txt
-  echo "$NEW" > "$WORK/failed"
+say "health check failed on $NEW"
+if [ -d previous/dist ]; then
+  roll_back
+  echo "$NEW" > failed
 fi
 exit 1

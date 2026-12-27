@@ -375,8 +375,11 @@ export function headFor(page: PageData, site: string): Head {
   }
   return {
     ...base,
-    title: `Page not found · ${p.name}`,
-    description: 'That page doesn’t exist.',
+    title: `${page.route === 'error' ? 'Something went wrong' : 'Page not found'} · ${p.name}`,
+    description:
+      page.route === 'error'
+        ? 'The page hit an error. Please try again in a minute.'
+        : 'That page doesn’t exist.',
     noindex: true,
     jsonLd: [],
   };

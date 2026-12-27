@@ -10,6 +10,7 @@ import { pagesRouter } from './routes/pages.ts';
 import { ping } from './db/pool.ts';
 import { HttpError, tooMany } from './lib/http.ts';
 import { safeEqual } from './lib/crypto.ts';
+import { createPublicContent } from './services/public-content.ts';
 import { getProfile } from './services/content.ts';
 import { PROFILE } from './db/seed-data.ts';
 
@@ -18,6 +19,8 @@ export interface AppDeps {
   renderer: DocumentRenderer;
   /** Static files and, in development, Vite's middleware. Mounted before the page routes. */
   assets?: express.RequestHandler[];
+  /** False until the start-up database work (migrations, launch content) has finished. */
+  isPrepared?: () => boolean;
 }
 
 /** Staging is private: HTTP basic auth on every route except the health checks, and never indexed. */
@@ -37,8 +40,9 @@ function stagingGate(ctx: Ctx): express.RequestHandler {
   };
 }
 
-export function createApp({ ctx, renderer, assets = [] }: AppDeps): express.Express {
+export function createApp({ ctx, renderer, assets = [], isPrepared = () => true }: AppDeps): express.Express {
   const { config, log } = ctx;
+  const content = createPublicContent(ctx);
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1); // one proxy hop: the host's web server. Cloudflare's visitor IP is read in lib/client-ip.ts.
@@ -116,16 +120,39 @@ export function createApp({ ctx, renderer, assets = [] }: AppDeps): express.Expr
     next();
   });
 
-  // Health: /healthz = the process is up; /readyz = the database answers. Never cached.
+  // Health: /healthz = the process is up; /readyz = start-up work is done, the database
+  // answers, the saved profile is valid and the home page renders. The deploy script approves or rolls back a
+  // release on /readyz, so a release whose pages are broken must fail here. Never cached.
   app.get('/healthz', (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.json({ data: { status: 'ok' } });
   });
   app.get('/readyz', async (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
-    const dbOk = await ping(ctx.db);
-    res.status(dbOk ? 200 : 503).json({ data: { status: dbOk ? 'ready' : 'database unavailable' } });
+    const status = await recentReadiness();
+    res.status(status === 'ready' ? 200 : 503).json({ data: { status } });
   });
+
+  // /readyz is public and renders a page, so a flood of calls shares one check every 2 seconds.
+  let check: { at: number; result: Promise<string> } | null = null;
+  function recentReadiness(): Promise<string> {
+    if (!check || Date.now() - check.at > 2000) check = { at: Date.now(), result: readiness() };
+    return check.result;
+  }
+  async function readiness(): Promise<string> {
+    if (!(await ping(ctx.db))) return 'database unavailable';
+    if (!isPrepared()) return 'database setup not finished';
+    try {
+      const profile = await getProfile(ctx.db);
+      if (!profile) return 'saved profile missing or not valid';
+      const data = { route: 'home', path: '/', mode: 'serious', intro: false, profile } as const;
+      await renderer.page({ ...data, projects: await content.projects() }, 'readyz', config.SITE_URL);
+      return 'ready';
+    } catch (err) {
+      log.error('readiness check failed', { err });
+      return 'pages do not render';
+    }
+  }
 
   // One address for the live site: anything that isn't SITE_URL's host (e.g. meetoluwaseyi.com without www)
   // is sent there permanently, keeping the path, so links and search results all point to one place.
@@ -157,7 +184,7 @@ export function createApp({ ctx, renderer, assets = [] }: AppDeps): express.Expr
 
   for (const a of assets) app.use(a);
 
-  app.use('/api/v1', apiRouter(ctx));
+  app.use('/api/v1', apiRouter(ctx, content));
   app.use('/api', (_req, _res, next) => next(new HttpError(404, 'not_found', 'No such endpoint.')));
 
   // Admin: an unlisted path that loads a separate, lazy bundle. Never indexed or cached.
@@ -171,7 +198,7 @@ export function createApp({ ctx, renderer, assets = [] }: AppDeps): express.Expr
     }
   });
 
-  app.use(pagesRouter(ctx, renderer));
+  app.use(pagesRouter(ctx, renderer, content));
 
   // Last resort: log the details, never send a stack trace to the browser.
   app.use(async (err: unknown, req: Request, res: Response, _next: NextFunction) => {
@@ -183,6 +210,7 @@ export function createApp({ ctx, renderer, assets = [] }: AppDeps): express.Expr
         : 500;
     if (status >= 500) log.error('request failed', { id: res.locals.requestId, path: req.path, err });
     if (res.headersSent) return;
+    if (status === 503) res.setHeader('Retry-After', '60'); // tells search engines to come back, not drop the page
     if (req.path.startsWith('/api/')) {
       const body = known
         ? { code: err.code, message: err.message, ...(err.fields ? { fields: err.fields } : {}) }
@@ -194,7 +222,7 @@ export function createApp({ ctx, renderer, assets = [] }: AppDeps): express.Expr
       return res.status(status).json({ error: body });
     }
     try {
-      const profile = (await getProfile(ctx.db).catch(() => null)) ?? PROFILE;
+      const profile = await content.profile().catch(() => PROFILE);
       const html = await renderer.page(
         {
           route: status === 404 ? 'notfound' : 'error',

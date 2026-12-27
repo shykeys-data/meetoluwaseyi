@@ -23,5 +23,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   test: {
     include: ['test/**/*.test.{ts,tsx}'],
     environment: 'node',
+    // Two files use the same test database, so files run one after another.
+    fileParallelism: false,
   },
 }));

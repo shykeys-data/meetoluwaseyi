@@ -24,6 +24,12 @@ export async function getProfile(db: Db): Promise<Profile | null> {
   return parsed.success ? parsed.data : null;
 }
 
+/** True when a profile has been saved, whether or not it is still valid. */
+export async function hasProfile(db: Db): Promise<boolean> {
+  const [rows] = await db.execute<RowDataPacket[]>('SELECT 1 FROM profile WHERE id = 1');
+  return rows.length > 0;
+}
+
 export async function saveProfile(db: Db, profile: Profile): Promise<void> {
   const data = ProfileSchema.parse(profile);
   await db.execute(
@@ -194,7 +200,7 @@ export async function updateProject(db: Db, id: number, input: unknown): Promise
     }
     await conn.commit();
   } catch (err) {
-    await conn.rollback();
+    await conn.rollback().catch(() => {}); // the connection may be the thing that failed
     if (isDuplicate(err)) throw conflict('Another project already uses that address (slug).');
     throw err;
   } finally {
@@ -211,7 +217,7 @@ export async function reorderProjects(db: Db, ids: number[]): Promise<void> {
     }
     await conn.commit();
   } catch (err) {
-    await conn.rollback();
+    await conn.rollback().catch(() => {}); // the connection may be the thing that failed
     throw err;
   } finally {
     conn.release();

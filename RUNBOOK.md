@@ -38,7 +38,9 @@ Production: once staging looks right, publish a GitHub release with a new tag (`
 
 ## Roll back
 
-- Automatic if `/readyz` fails after a deploy.
+- Automatic if `/readyz` fails after a deploy, or if installing packages fails. `/readyz` needs the database,
+  a valid saved profile and a home page that renders.
+- `deploy/pull.sh` runs from `~/deploy` on the server. When it changes here, copy it there by hand.
 - Manual: re-run the CI "publish" job for an older tag, or tag the last good commit with a new version.
 
 ## Restore the database

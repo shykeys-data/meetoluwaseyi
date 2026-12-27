@@ -20,7 +20,7 @@ async function run() {
   if (process.env.NODE_ENV !== 'production') loadDotEnv(resolve(process.cwd(), '.env'));
   const config = loadConfig();
   const log = createLogger('info');
-  const db = createDb(config.DATABASE_URL);
+  const db = createDb(config.DATABASE_URL, { queryTimeoutMs: 120_000 });
   const ctx: Ctx = { db, config, log, fetch: globalThis.fetch };
   try {
     switch (cmd) {
