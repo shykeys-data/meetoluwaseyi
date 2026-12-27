@@ -103,11 +103,11 @@ export function SeriousHomeView({ v }: { v: V }) {
                   </h2>
                   <p style={css("margin:24px 0 32px;max-width:400px;font-size:17px;line-height:1.65;color:#A9AEB9")}>Real numbers and live links. Start with these three.</p>
                 </div>
-                <div data-r="" style={css("--i:1")}><a className="pbtn solid" href="/work" onPointerMove={v.magnet} onPointerLeave={v.unmagnet}><span className="mag">See all 7 projects<span className="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7" />
+                <div data-r="" style={css("--i:1")}><a className="pbtn solid" href="/work" onPointerMove={v.magnet} onPointerLeave={v.unmagnet}><span className="mag">See all {v.projectCount} projects<span className="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7" />
                           <path d="M8 7h9v9" />
                         </svg></span>
                     </span></a></div>
-                <p data-r="" style={css("--i:2;margin:24px 0 0;font-size:13px;color:#8C929E")}>New public repos join the Work page automatically from <a href="https://github.com/shykeys-data" style={css("color:#F3EFE7")}>github.com/shykeys-data</a>
+                <p data-r="" style={css("--i:2;margin:24px 0 0;font-size:13px;color:#8C929E")}>More of my code is on <a href="https://github.com/shykeys-data" style={css("color:#F3EFE7")}>github.com/shykeys-data</a>
                 </p>
               </div>
               <div className="wgrid">{(v.projects ?? []).map((p: any, p_i: number) => (<Fragment key={p_i}><a className="card shell" href={p.href} onPointerMove={v.glow} data-r=""><div className="core"><div className="cover-life cov" style={css(`position:relative;overflow:hidden;background:${p.coverBg ?? ''}99;box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)`)}><div className="zoom" style={css("position:absolute;inset:0;display:flex;align-items:flex-end;padding:22px 24px;box-sizing:border-box")}><span aria-hidden="true" style={css(`position:absolute;right:-40px;top:-40px;width:260px;height:260px;border-radius:50%;background:${p.color ?? ''};filter:blur(70px);opacity:.22`)} />

@@ -1,6 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { rateKey } from './lib/client-ip.ts';
 import { randomBytes, randomUUID } from 'node:crypto';
 import type { Ctx } from './services/context.ts';

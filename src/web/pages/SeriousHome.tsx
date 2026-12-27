@@ -342,6 +342,7 @@ export class SeriousHome extends Component<Props, any> {
       manifesto,
       pillars,
       projects,
+      projectCount: all.length,
       marquee,
       marquee2,
       days,
