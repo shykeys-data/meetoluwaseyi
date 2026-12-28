@@ -141,6 +141,7 @@ html.mode-playful .h2 .em {
   color: var(--ink);
 }
 .doc-body h2,
+.doc-next h2,
 .doc-cta h2 {
   margin: 56px 0 0;
   font-family: var(--display);
@@ -164,6 +165,7 @@ html.mode-playful .h2 .em {
 }
 .doc-body a,
 .doc-related a,
+.doc-next a,
 .doc-meta a {
   color: inherit;
   text-decoration: underline;
@@ -210,6 +212,26 @@ html.mode-playful .h2 .em {
 .doc-cta p {
   margin: 12px 0 24px;
   font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.doc-next ul {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.doc-next li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.doc-next a {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.doc-next p {
+  margin: 8px 0 0;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--muted);
 }

@@ -400,9 +400,22 @@ export class DocPage extends InnerPage {
               {d.cta.label}
             </a>
           </aside>
+          {d.readNext?.length ? (
+            <section className="doc-next" aria-labelledby="read-next">
+              <h2 id="read-next">Related articles</h2>
+              <ul>
+                {d.readNext.map((a) => (
+                  <li key={a.path}>
+                    <a href={a.path}>{a.title}</a>
+                    <p>{a.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           {d.related.length ? (
             <p className="doc-related">
-              Also read:{' '}
+              More about my work:{' '}
               {d.related.map((r, i) => (
                 <span key={r.href}>
                   {i > 0 ? ' · ' : null}
