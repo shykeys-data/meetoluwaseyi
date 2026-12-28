@@ -406,7 +406,7 @@ export class DocPage extends InnerPage {
               <ul>
                 {d.readNext.map((a) => (
                   <li key={a.path}>
-                    <a href={a.path}>{a.title}</a>
+                    <a href={safeHref(a.path) ?? '/writing'}>{a.title}</a>
                     <p>{a.description}</p>
                   </li>
                 ))}
