@@ -27,6 +27,21 @@ describe('skill pages and articles', () => {
     expect(ARTICLES.every((a) => a.path.startsWith('/writing/'))).toBe(true);
   });
 
+  it('links every page to three other articles, and every article from at least three others', () => {
+    const from = new Map<string, number>();
+    for (const d of DOCS) {
+      const next = d.readNext!.map((a) => a.path);
+      expect(new Set(next).size, d.path).toBe(3);
+      expect(next, d.path).not.toContain(d.path);
+      const html = render(page(d));
+      for (const p of next) {
+        expect(html, d.path).toContain(`href="${p}"`);
+        from.set(p, (from.get(p) ?? 0) + 1);
+      }
+    }
+    for (const a of ARTICLES) expect(from.get(a.path) ?? 0, a.path).toBeGreaterThanOrEqual(3);
+  });
+
   for (const d of DOCS)
     for (const mode of ['playful', 'serious'] as const)
       it(`renders ${d.path} (${mode}) with one h1, the full text and a way to get in touch`, () => {

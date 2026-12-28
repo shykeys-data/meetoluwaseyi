@@ -34,6 +34,8 @@ export interface Doc {
   faq?: [string, string][];
   cta: { title: string; body: string; href: string; label: string };
   related: { href: string; label: string }[];
+  /** Articles to read next, resolved from the slugs in content/docs.ts. */
+  readNext?: Pick<Doc, 'path' | 'title' | 'description'>[];
 }
 
 /** An article as the Writing page lists it. */

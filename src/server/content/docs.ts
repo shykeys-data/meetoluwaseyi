@@ -99,10 +99,6 @@ React, TypeScript, Node.js, Express, MySQL, MongoDB, Vite, Playwright for browse
       label: 'Send me your brief',
     },
     related: [
-      {
-        href: '/writing/rebuilding-korrect-cars-wordpress-to-node',
-        label: 'Case study: rebuilding Korrect Cars',
-      },
       { href: '/web3-community-manager', label: 'Web3 community management' },
       { href: '/data-analyst', label: 'Data analysis and dashboards' },
     ],
@@ -182,13 +178,7 @@ Telegram, X (Twitter) and X Spaces, Discord, TweetDeck, Instagram, Facebook, Tik
       href: '/contact',
       label: 'Talk to me about your community',
     },
-    related: [
-      { href: '/web3-business-development', label: 'Web3 business development' },
-      {
-        href: '/writing/growing-a-crypto-community-in-africa',
-        label: 'How I grew a crypto community to 25,000+',
-      },
-    ],
+    related: [{ href: '/web3-business-development', label: 'Web3 business development' }],
   },
   {
     kind: 'skill',
@@ -263,13 +253,7 @@ Telegram, X and X Spaces, LinkedIn, email outreach, partner calls, campus networ
       href: '/contact',
       label: 'Start a conversation',
     },
-    related: [
-      { href: '/web3-community-manager', label: 'Web3 community management' },
-      {
-        href: '/writing/launching-a-crypto-exchange-in-nigeria',
-        label: 'Taking a crypto exchange into Nigeria',
-      },
-    ],
+    related: [{ href: '/web3-community-manager', label: 'Web3 community management' }],
   },
   {
     kind: 'skill',
@@ -343,14 +327,7 @@ Python (pandas, NumPy, SciPy, Plotly), SQL, Power BI, Streamlit, Jupyter and Goo
       href: '/contact',
       label: 'Send me your data question',
     },
-    related: [
-      { href: '/full-stack-developer', label: 'Full-stack web development' },
-      {
-        href: '/writing/late-deliveries-and-repeat-customers',
-        label: 'What 99,441 orders showed about late deliveries',
-      },
-      { href: '/writing/growth-without-reach', label: 'Growth Without Reach: five African economies' },
-    ],
+    related: [{ href: '/full-stack-developer', label: 'Full-stack web development' }],
   },
 ];
 
@@ -746,13 +723,7 @@ State-level poverty within Nigeria, ECOWAS trade flows, whether mobile money ado
       href: '/contact',
       label: 'Send me your data question',
     },
-    related: [
-      { href: '/data-analyst', label: 'See how I work as a data analyst' },
-      {
-        href: '/writing/late-deliveries-and-repeat-customers',
-        label: 'What 99,441 orders showed about late deliveries',
-      },
-    ],
+    related: [{ href: '/data-analyst', label: 'See how I work as a data analyst' }],
   },
   {
     kind: 'article',
@@ -824,10 +795,7 @@ A green run goes to a private staging copy first. Before the live site is update
       href: '/contact',
       label: 'Send me your app',
     },
-    related: [
-      { href: '/full-stack-developer', label: 'See my full-stack work' },
-      { href: '/writing/rebuilding-korrect-cars-wordpress-to-node', label: 'How I rebuilt Korrect Cars' },
-    ],
+    related: [{ href: '/full-stack-developer', label: 'See my full-stack work' }],
   },
   {
     kind: 'article',
@@ -904,13 +872,7 @@ If you only track one number beyond member count, track members who trade. It's 
       href: '/contact',
       label: 'Talk to me about your community',
     },
-    related: [
-      { href: '/web3-community-manager', label: 'See how I work as a Web3 community manager' },
-      {
-        href: '/writing/growing-a-crypto-community-in-africa',
-        label: 'How I grew a crypto community to 25,000+',
-      },
-    ],
+    related: [{ href: '/web3-community-manager', label: 'See how I work as a Web3 community manager' }],
   },
   {
     kind: 'article',
@@ -1002,14 +964,85 @@ Every push to main runs the tests on a real MySQL 8 database, including Playwrig
       href: '/contact',
       label: 'Send me your brief',
     },
-    related: [
-      { href: '/full-stack-developer', label: 'See my full-stack work' },
-      { href: '/writing/rebuilding-korrect-cars-wordpress-to-node', label: 'How I rebuilt Korrect Cars' },
-    ],
+    related: [{ href: '/full-stack-developer', label: 'See my full-stack work' }],
   },
 ];
 
-export const DOCS: Doc[] = [...SKILLS, ...ARTICLES];
+/**
+ * Three articles to read next, per page. Picked by topic, and so that every article is linked
+ * from at least three others: search engines find and rank pages through these links.
+ */
+const READ_NEXT: Record<string, [string, string, string]> = {
+  'full-stack-developer': [
+    'rebuilding-korrect-cars-wordpress-to-node',
+    'building-korrect-jobs',
+    'how-i-test-a-live-car-marketplace',
+  ],
+  'web3-community-manager': [
+    'growing-a-crypto-community-in-africa',
+    'crypto-community-kpis',
+    'launching-a-crypto-exchange-in-nigeria',
+  ],
+  'web3-business-development': [
+    'launching-a-crypto-exchange-in-nigeria',
+    'growing-a-crypto-community-in-africa',
+    'crypto-community-kpis',
+  ],
+  'data-analyst': ['late-deliveries-and-repeat-customers', 'growth-without-reach', 'crypto-community-kpis'],
+  'rebuilding-korrect-cars-wordpress-to-node': [
+    'how-i-test-a-live-car-marketplace',
+    'building-korrect-jobs',
+    'server-rendered-react-on-shared-hosting',
+  ],
+  'server-rendered-react-on-shared-hosting': [
+    'building-korrect-jobs',
+    'rebuilding-korrect-cars-wordpress-to-node',
+    'how-i-test-a-live-car-marketplace',
+  ],
+  'how-i-test-a-live-car-marketplace': [
+    'rebuilding-korrect-cars-wordpress-to-node',
+    'building-korrect-jobs',
+    'server-rendered-react-on-shared-hosting',
+  ],
+  'building-korrect-jobs': [
+    'how-i-test-a-live-car-marketplace',
+    'server-rendered-react-on-shared-hosting',
+    'rebuilding-korrect-cars-wordpress-to-node',
+  ],
+  'growing-a-crypto-community-in-africa': [
+    'crypto-community-kpis',
+    'launching-a-crypto-exchange-in-nigeria',
+    'growth-without-reach',
+  ],
+  'launching-a-crypto-exchange-in-nigeria': [
+    'growing-a-crypto-community-in-africa',
+    'crypto-community-kpis',
+    'growth-without-reach',
+  ],
+  'crypto-community-kpis': [
+    'growing-a-crypto-community-in-africa',
+    'launching-a-crypto-exchange-in-nigeria',
+    'late-deliveries-and-repeat-customers',
+  ],
+  'late-deliveries-and-repeat-customers': [
+    'growth-without-reach',
+    'crypto-community-kpis',
+    'building-korrect-jobs',
+  ],
+  'growth-without-reach': [
+    'late-deliveries-and-repeat-customers',
+    'launching-a-crypto-exchange-in-nigeria',
+    'growing-a-crypto-community-in-africa',
+  ],
+};
+
+export const DOCS: Doc[] = [...SKILLS, ...ARTICLES].map((d) => ({
+  ...d,
+  readNext: (READ_NEXT[d.slug] ?? []).flatMap((slug) => {
+    const a = ARTICLES.find((x) => x.slug === slug);
+    return a ? [{ path: a.path, title: a.title, description: a.description }] : [];
+  }),
+}));
 const BY_PATH = new Map(DOCS.map((d) => [d.path, d]));
 
 export function docForPath(path: string): Doc | undefined {
