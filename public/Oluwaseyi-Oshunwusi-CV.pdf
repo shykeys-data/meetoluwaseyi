@@ -70,7 +70,7 @@ endobj
 endobj
 11 0 obj
 <<
-/Author (Oluwaseyi Oshunwusi) /CreationDate (D:20261220103302+01'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261220103302+01'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+/Author (Oluwaseyi Oshunwusi) /CreationDate (D:20261231221825+01'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261231221825+01'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (Full-stack developer, data analyst, Web3 community and growth. Lagos, Nigeria.) /Title (Oluwaseyi Oshunwusi: CV) /Trapped /False
 >>
 endobj
@@ -81,7 +81,7 @@ endobj
 endobj
 13 0 obj
 <<
-/Length 9679
+/Length 9673
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -115,7 +115,7 @@ q
 1 0 0 1 51.35433 623.8047 cm
 q
 .105882 .101961 .180392 rg
-BT 1 0 0 1 0 76.4 Tm /F1 9 Tf 12.2 TL (Full-stack developer building for the web since 2014, working in JavaScript, React, Node.js, Express, MySQL and Python.) Tj T* (Rebuilt a car marketplace from WordPress into a full-stack web app, launched Korrect Jobs, a job board for applicants) Tj T* (across Africa, built a Telegram moderation bot to replace a paid service, and ships server-rendered sites with automated) Tj T* (tests and automatic rollback. Data analyst with an end-to-end business intelligence \(BI\) project on 99,441 e-commerce) Tj T* -0.020171 Tw (orders, from data modelling to a live dashboard. Web3 community and growth lead: grew a global crypto exchange's African) Tj T* 0 Tw (community from zero to 25,000+ members in under a year, and Gate.io's Nigeria and Africa community to 20,000+. Open to) Tj T* (remote full-stack roles and freelance projects.) Tj T* ET
+BT 1 0 0 1 0 76.4 Tm /F1 9 Tf 12.2 TL (Full-stack developer building for the web since 2014, working in JavaScript, React, Node.js, Express, MySQL and Python.) Tj T* (Rebuilt a car marketplace from WordPress into a full-stack web app, launched Korrect Jobs, a job board for applicants) Tj T* (across Africa, built his own Telegram moderation bot, and ships server-rendered sites with automated tests and automatic) Tj T* (rollback. Data analyst with an end-to-end business intelligence \(BI\) project on 99,441 e-commerce orders, from data) Tj T* (modelling to a live dashboard. Web3 community and growth lead: grew a global crypto exchange's African community from) Tj T* -0.072635 Tw (zero to 25,000+ members in under a year, and Gate.io's Nigeria and Africa community to 20,000+. Open to remote full-stack) Tj T* 0 Tw (roles and freelance projects.) Tj T* ET
 Q
 Q
 q
@@ -225,7 +225,7 @@ q
 q
 BT 1 0 0 1 1 15.4 Tm /F1 10 Tf 12 TL .105882 .101961 .180392 rg (\177) Tj ET
 .105882 .101961 .180392 rg
-BT 1 0 0 1 10 15.4 Tm /F1 9 Tf 12.2 TL .5 0 Td (Wrote the product requirements and built a bot to remove spam and fake accounts in a 25,000+ member group without a) Tj T* -0.5 0 Td (paid service; submitted for deployment.) Tj T* ET
+BT 1 0 0 1 10 15.4 Tm /F1 9 Tf 12.2 TL .5 0 Td -0.070654 Tw (Wrote the product requirements and built a bot to remove spam and fake accounts from a 25,000+ member group with no) Tj T* 0 Tw -0.5 0 Td (monthly fee; used as a personal moderation tool.) Tj T* ET
 Q
 Q
 q
@@ -282,7 +282,7 @@ q
 q
 BT 1 0 0 1 1 15.4 Tm /F1 10 Tf 12 TL .105882 .101961 .180392 rg (\177) Tj ET
 .105882 .101961 .180392 rg
-BT 1 0 0 1 10 15.4 Tm /F1 9 Tf 12.2 TL .5 0 Td (Built a Telegram moderation bot in Python and Node.js to replace paid tools; track community KPIs and present weekly) Tj T* -0.5 0 Td (reports to management.) Tj T* ET
+BT 1 0 0 1 10 15.4 Tm /F1 9 Tf 12.2 TL .5 0 Td (Built a personal Telegram moderation bot in Python and Node.js; track community KPIs and present weekly reports to) Tj T* -0.5 0 Td (management.) Tj T* ET
 Q
 Q
 q
@@ -578,11 +578,11 @@ xref
 0000001591 00000 n 
 0000001951 00000 n 
 0000002017 00000 n 
-0000011748 00000 n 
+0000011742 00000 n 
 trailer
 <<
 /ID 
-[<5d1dd63905e55e85a7d0f68323175e69><5d1dd63905e55e85a7d0f68323175e69>]
+[<ba32a5433f88e9cbae73182371a02402><ba32a5433f88e9cbae73182371a02402>]
 % ReportLab generated PDF document -- digest (opensource)
 
 /Info 11 0 R
@@ -590,5 +590,5 @@ trailer
 /Size 15
 >>
 startxref
-19308
+19302
 %%EOF

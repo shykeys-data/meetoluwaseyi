@@ -195,6 +195,7 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
       '/writing/how-i-test-a-live-car-marketplace',
       '/writing/crypto-community-kpis',
       '/writing/building-korrect-jobs',
+      '/writing/why-is-my-website-slow-on-mobile',
     ]) {
       const r = await fetch(base + path);
       expect(r.status).toBe(200);
@@ -208,6 +209,7 @@ describe.skipIf(!url)('API and pages (MySQL)', () => {
     expect(map).toContain('/writing/how-i-test-a-live-car-marketplace</loc>');
     expect(map).toContain('/writing/crypto-community-kpis</loc>');
     expect(map).toContain('/writing/building-korrect-jobs</loc>');
+    expect(map).toContain('/writing/why-is-my-website-slow-on-mobile</loc>');
     const llms = await (await fetch(`${base}/llms.txt`)).text();
     expect(llms).toContain('/web3-business-development');
     expect(llms).toContain('/cv)');
