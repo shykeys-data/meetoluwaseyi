@@ -17,6 +17,8 @@ const KPI_DATE = '2026-12-17';
 const KJOBS_DATE = '2026-12-18';
 /** The guide to slow mobile sites for business owners. */
 const SPEED_DATE = '2027-01-01';
+/** Building the Telegram moderation bot in Python and Node.js. */
+const BOT_DATE = '2027-01-01';
 const DATE = '2026-11-25';
 const OLIST = 'https://olist-bi-shykeys.streamlit.app';
 const OLIST_CODE = 'https://github.com/shykeys-data/olist-ecommerce-bi';
@@ -48,7 +50,7 @@ My current work is live and public: Korrect Cars, a car marketplace for Lagos bu
 
 **Fixes and rescues.** A slow site, a broken form, a site Google can't see. I find the cause, fix it and show you what changed.
 
-**Bots and automations.** I wrote the requirements for a Telegram moderation bot and built it in Python, then in Node.js. It removes spam and fake accounts with no monthly fee, and I run it as my own tool.
+**Bots and automations.** I wrote the requirements for a Telegram moderation bot and built it in Python, then in Node.js. It removes spam and fake accounts with no subscription, and I run it as my own tool. [How I built it](/writing/how-to-build-a-telegram-moderation-bot) · [Code](https://github.com/shykeys-data/korrectbot)
 
 ## Work you can check
 
@@ -127,7 +129,7 @@ I trade spot and futures myself, so I talk to your users as a fellow trader, in 
 
 **Trading education that converts.** Live classes from futures basics to risk management. At Gate.io, monthly classes turned an estimated 2,000 to 3,000 members into active traders; at my current exchange, live lectures turned 7,000+.
 
-**Daily engagement and moderation.** A 7AM market brief every morning, weekly games (quiz polls, Last Commenter, Predict-to-Win), fast replies, and user issues escalated to support before they turn into complaints. I also built my own Telegram bot that catches spam and fake accounts, and I run it as a personal tool.
+**Daily engagement and moderation.** A 7AM market brief every morning, weekly games (quiz polls, Last Commenter, Predict-to-Win), fast replies, and user issues escalated to support before they turn into complaints. I also built [my own Telegram moderation bot](/writing/how-to-build-a-telegram-moderation-bot) that catches spam and fake accounts, and I run it as a personal tool.
 
 **AMAs and X Spaces.** I've hosted 30+ X Spaces for Gate.io, drawing 1,000+ live listeners on international sessions and 200 to 400 on Africa-focused ones.
 
@@ -151,7 +153,7 @@ I trade spot and futures myself, so I talk to your users as a fellow trader, in 
 
 ## Tools and platforms
 
-Telegram, X (Twitter) and X Spaces, Discord, TweetDeck, Instagram, Facebook, TikTok, email newsletters, Telegram bots written in Python, and Google Analytics.`,
+Telegram, X (Twitter) and X Spaces, Discord, TweetDeck, Instagram, Facebook, TikTok, email newsletters, Telegram bots written in Python and Node.js, and Google Analytics.`,
     faq: [
       [
         'Which markets do you know best?',
@@ -496,7 +498,7 @@ AMAs on X Spaces and Telegram let members ask a real person about listings, fees
 
 ## 6. Protect the room
 
-A growing crypto group attracts scammers, fake admins and spam bots. I set clear rules, moderate every day and escalate user problems to support before they turn into public complaints. I also built my own Telegram bot that catches spam and fake accounts, and I run it as a personal tool.
+A growing crypto group attracts scammers, fake admins and spam bots. I set clear rules, moderate every day and escalate user problems to support before they turn into public complaints. I also built [my own Telegram moderation bot](/writing/how-to-build-a-telegram-moderation-bot) that catches spam and fake accounts, and I run it as a personal tool.
 
 ## What I'd do first in a new community
 
@@ -853,7 +855,7 @@ Members judge a crypto community by what happens when something goes wrong: a st
 
 ## 7. Spam and scams removed
 
-A growing crypto group attracts fake admins, scam links and spam bots. Count the spam messages and fake accounts you remove each week. Your moderation bot's log will give you the number. A sudden jump usually means a scam wave is starting, and members need a warning pinned.
+A growing crypto group attracts fake admins, scam links and spam bots. Count the spam messages and fake accounts you remove each week. Your moderation bot's log will give you the number. ([How I built mine](/writing/how-to-build-a-telegram-moderation-bot).) A sudden jump usually means a scam wave is starting, and members need a warning pinned.
 
 ## A weekly report in five lines
 
@@ -1076,6 +1078,148 @@ If the answer to all four is "you need a new website", get a second opinion. A r
     },
     related: [{ href: '/full-stack-developer', label: 'See my full-stack work' }],
   },
+  {
+    kind: 'article',
+    slug: 'how-to-build-a-telegram-moderation-bot',
+    path: '/writing/how-to-build-a-telegram-moderation-bot',
+    name: 'How to build a Telegram moderation bot',
+    title: 'How to Build a Telegram Moderation Bot: Python and Node.js',
+    description:
+      'The rules, checks and tests behind a Telegram moderation bot I built twice, in Python and Node.js, for a crypto group of 25,000+ members. Code on GitHub.',
+    eyebrow: 'Bots and automation',
+    h1: 'How to build a Telegram moderation bot: what I learned building one twice',
+    published: BOT_DATE,
+    updated: BOT_DATE,
+    body: `To build a Telegram moderation bot, write the rules first, make the bot an admin that can delete messages and ban users, then run every new and edited message through a list of checks. The code is the easier half. Most of the work is deciding who gets banned, who gets a warning and who waits for a human.
+
+I built mine twice, first in Python and then in Node.js. It's called KorrectBot, and [the code for both builds is on GitHub](https://github.com/shykeys-data/korrectbot). I run it as a personal tool. It isn't the official bot of any group, so read this as a build log.
+
+## The problem in a group of 25,000+ members
+
+I manage a crypto exchange community with more than 25,000 members. A group that size attracts the same four problems:
+
+- **Fake admins.** Someone copies an admin's name and photo, then messages members privately to "help" with a withdrawal.
+- **Phishing links.** A site that looks like the exchange asks for a password or a seed phrase.
+- **Spam.** The same message arrives from several accounts within minutes.
+- **Raids.** Dozens of accounts join together and post before anyone reacts.
+
+Moderators sleep and scammers know it. I wanted a bot that acted in seconds, ran on my own server and had no subscription.
+
+## Write the requirements before the code
+
+I wrote a requirements document before I opened an editor. It had 15 numbered requirements, and the numbers are still in the code comments of both builds. These are the ones that do most of the work:
+
+| Requirement | What the bot must do |
+| --- | --- |
+| Join gate | Mute new members until they tap the right button, and remove them after 3 minutes without an answer |
+| Link filter | Check every link against official links, blocked domains and public phishing lists |
+| Impersonation | Compare names, usernames and profile photos with the real admins |
+| Spam and flood | Catch fast posting, repeated text, mass tagging and sticker floods |
+| Probation | Hold back links and media until a member has spent 24 hours in the group and sent 10 messages |
+| Raid mode | Switch to a harder check when 25 people join within a minute |
+| Reports and review | Let members report a message and let admins act with one tap |
+| Audit log | Record every action, who took it and why |
+
+Decide what the bot must leave alone too. Mine has to let people chat normally in Pidgin, and both builds have a test for that.
+
+## Set up the bot in Telegram
+
+1. Message @BotFather, send /newbot and keep the token somewhere private. Anyone who has it controls your bot.
+2. Send /setprivacy and choose Disable, so the bot can read every message it needs to check.
+3. Add the bot to your group and make it an admin with two rights: delete messages and ban users.
+4. Create a private group for your admins. The bot sends its alerts there.
+5. Ask Telegram for member updates in your code. They don't arrive by default, and without them the bot can't see who joined.
+
+The full list of methods is in [Telegram's Bot API documentation](https://core.telegram.org/bots/api).
+
+## How the checks work
+
+Every message goes through the same checks in the same order, and the first one that fails decides what happens.
+
+### Links
+
+The bot pulls out every link, including hidden ones. Scammers write "example[.]com", put a link behind an innocent word, or post a clean message and edit the link in later. So edited messages are checked again.
+
+Then the bot asks four questions. Is it one of our official links? Is it on a phishing list? Does it contain our brand name on a domain we don't own? Is it an invite or a referral code? The phishing lists refresh every 6 hours, and the bot keeps the old copy if a download fails.
+
+### Fake admins
+
+Scammers swap letters that look alike: a zero for an "o", "rn" for "m", or a Cyrillic letter that looks identical. The bot turns each name into a plain version first, then compares it with the real admins. A name that is 85% similar gets flagged. It also compares profile photos, because copying the picture is the easy part of the scam.
+
+A flagged account is restricted, not banned. Real members share names with admins, so a person makes the final call.
+
+### Spam
+
+Fast posting is simple to count. The more useful check looks across accounts: when three different people post the same text within five minutes, the bot removes every copy and mutes the accounts.
+
+## Treat new and old members differently
+
+This choice matters more than any single filter. The same link gets a different answer depending on who posted it:
+
+| What was posted | New member | Established member |
+| --- | --- | --- |
+| Known phishing or fake brand link | Removed, account banned | Removed, account warned |
+| Unknown link | Held for an admin to review | Allowed |
+| Photo or video | Removed during probation | Allowed |
+
+A brand new account posting a phishing link is almost certainly a scammer. A member of six months who does it may have been hacked or fooled, and a ban would lose a real person.
+
+## Python first, then Node.js
+
+The Python build came first. I wrote the second one in Node.js because some hosting plans only run Node apps, and I wanted the bot to work there too.
+
+| | Python | Node.js |
+| --- | --- | --- |
+| Telegram library | python-telegram-bot 21 | My own small client |
+| How updates arrive | The bot asks Telegram for them | It asks, or Telegram sends them to a web address |
+| Database | SQLite | SQLite, built into Node.js |
+| Packages required | 5 | None (1 optional, for photo checks) |
+| Automated tests | 51 | 29 |
+
+Pick Python if you have a server and want a mature library that handles Telegram's limits for you. Pick Node.js if your host only runs Node apps or you want fewer packages to keep updated. The rules matter more than the language.
+
+## Test the bot without a real group
+
+You can't test a ban on real members. Both builds have a fake Telegram server that sends made-up messages and records what the bot does in return.
+
+One test starts the real Python bot, sends it "claim your bonus at acme-airdrop.xyz now", then checks three things: the message was deleted, the admins were alerted, and the bot's token never appeared in the logs. Other tests send ordinary Pidgin chat and check that the bot leaves it alone. A moderation bot that annoys real members is worse than none.
+
+GitHub runs both sets of tests on every change.
+
+## What I'd tell you before you start
+
+- **Write the rules on one page first.** When I moved to Node.js, I had a finished list to build against and check against.
+- **Log everything.** When a member asks why they were muted, you need the reason and the time.
+- **Give uncertain cases to a person.** Let the bot act alone on clear scams and send the rest to your admins.
+- **Protect the bot's own token.** Mine is stripped out of logs and error messages, because a leaked token hands the bot to a stranger.
+- **Tell members what the bot does.** Mine posts the safety rules three times a day, starting with the one that stops most scams: admins never message you first.
+
+[Get the code on GitHub](https://github.com/shykeys-data/korrectbot) · [The community numbers I track every week](/writing/crypto-community-kpis)`,
+    faq: [
+      [
+        'Is Python or Node.js better for a Telegram bot?',
+        'Both work well. Python has a mature Telegram library that handles rate limits for you. Node.js suits hosting plans that only run Node apps, and my Node.js build needs no required packages.',
+      ],
+      [
+        'Can a Telegram bot delete messages and ban users?',
+        'Yes, if you make it an admin of the group and give it the rights to delete messages and ban users. Turn off privacy mode in BotFather too, so it can read every message.',
+      ],
+      [
+        'Does a Telegram moderation bot cost money to run?',
+        "Telegram doesn't charge for bots. You pay for the server it runs on. Free ready-made bots also exist, and they are enough for many small groups.",
+      ],
+    ],
+    cta: {
+      title: 'Need a bot for your community?',
+      body: "Tell me what goes wrong in your group today and I'll send a plan and a quote within 5 working days.",
+      href: '/contact',
+      label: 'Tell me about your group',
+    },
+    related: [
+      { href: '/full-stack-developer', label: 'See my full-stack work' },
+      { href: '/web3-community-manager', label: 'See how I work as a Web3 community manager' },
+    ],
+  },
 ];
 
 /**
@@ -1091,7 +1235,7 @@ const READ_NEXT: Record<string, [string, string, string]> = {
   'web3-community-manager': [
     'growing-a-crypto-community-in-africa',
     'crypto-community-kpis',
-    'launching-a-crypto-exchange-in-nigeria',
+    'how-to-build-a-telegram-moderation-bot',
   ],
   'web3-business-development': [
     'launching-a-crypto-exchange-in-nigeria',
@@ -1112,17 +1256,22 @@ const READ_NEXT: Record<string, [string, string, string]> = {
   'how-i-test-a-live-car-marketplace': [
     'rebuilding-korrect-cars-wordpress-to-node',
     'building-korrect-jobs',
-    'server-rendered-react-on-shared-hosting',
+    'how-to-build-a-telegram-moderation-bot',
   ],
   'building-korrect-jobs': [
     'how-i-test-a-live-car-marketplace',
     'server-rendered-react-on-shared-hosting',
-    'rebuilding-korrect-cars-wordpress-to-node',
+    'how-to-build-a-telegram-moderation-bot',
   ],
   'growing-a-crypto-community-in-africa': [
     'crypto-community-kpis',
     'launching-a-crypto-exchange-in-nigeria',
-    'growth-without-reach',
+    'how-to-build-a-telegram-moderation-bot',
+  ],
+  'how-to-build-a-telegram-moderation-bot': [
+    'crypto-community-kpis',
+    'how-i-test-a-live-car-marketplace',
+    'growing-a-crypto-community-in-africa',
   ],
   'launching-a-crypto-exchange-in-nigeria': [
     'growing-a-crypto-community-in-africa',
