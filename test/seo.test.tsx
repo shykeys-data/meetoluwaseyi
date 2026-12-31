@@ -14,15 +14,15 @@ const page = (doc: Doc, mode: 'playful' | 'serious' = 'serious') =>
   ({ route: doc.kind, path: doc.path, mode, intro: false, profile: PROFILE, projects: [], doc }) as PageData;
 
 describe('skill pages and articles', () => {
-  it('has four skill pages and nine articles, with unique paths, short titles and descriptions', () => {
+  it('has four skill pages and ten articles, with unique paths, short titles and descriptions', () => {
     expect(SKILLS).toHaveLength(4);
-    expect(ARTICLES).toHaveLength(9);
-    expect(new Set(DOCS.map((d) => d.path)).size).toBe(13);
+    expect(ARTICLES).toHaveLength(10);
+    expect(new Set(DOCS.map((d) => d.path)).size).toBe(14);
     for (const d of DOCS) {
       expect(d.title.length, d.title).toBeLessThanOrEqual(62);
       expect(d.description.length, d.path).toBeLessThanOrEqual(160);
       expect(docForPath(d.path)).toBe(d);
-      expect(d.body, d.path).not.toMatch(/—|weex/i); // house style: no em dashes; employer stays private
+      expect(d.body, d.path).not.toMatch(/—|weex|replaced (the|a) (group's )?paid/i); // house style: no em dashes; employer stays private
     }
     expect(ARTICLES.every((a) => a.path.startsWith('/writing/'))).toBe(true);
   });

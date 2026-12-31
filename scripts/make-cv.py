@@ -36,7 +36,7 @@ s += [Paragraph('OLUWASEYI OSHUNWUSI', name),
 s += [section('Professional summary'), Paragraph(
     'Full-stack developer building for the web since 2014, working in JavaScript, React, Node.js, Express, MySQL and Python. '
     'Rebuilt a car marketplace from WordPress into a full-stack web app, launched Korrect Jobs, a job board for applicants across Africa, '
-    'built a Telegram moderation bot to replace a paid service, and ships server-rendered sites with automated tests and automatic rollback. '
+    'built his own Telegram moderation bot, and ships server-rendered sites with automated tests and automatic rollback. '
     'Data analyst with an end-to-end business intelligence (BI) project on 99,441 e-commerce orders, from data modelling to a live dashboard. '
     'Web3 community and growth lead: grew a global crypto exchange\'s African community from zero to 25,000+ members in under a year, '
     'and Gate.io\'s Nigeria and Africa community to 20,000+. Open to remote full-stack roles and freelance projects.', body)]
@@ -52,7 +52,7 @@ s += [job('Korrect Cars web app', 'car marketplace for Lagos', '2026 · Node.js,
     'Scam scoring sends each listing to publish, moderation or rejection; email job alerts and a back office with staff roles.',
     'CI on MySQL 8 with Vitest and Playwright, staged releases with automatic rollback, nightly backups and an uptime check. UI/UX design by Uwem.']),
       job('Telegram Safety Bot', 'moderation bot, built', '2026 · Python, Node.js, Telegram Bot API', [
-    'Wrote the product requirements and built a bot to remove spam and fake accounts in a 25,000+ member group without a paid service; submitted for deployment.'])]
+    'Wrote the product requirements and built a bot to remove spam and fake accounts from a 25,000+ member group with no monthly fee; used as a personal moderation tool.'])]
 
 s += [section('Skills'),
       Paragraph('<b>Development:</b> JavaScript, TypeScript, React, Node.js, Express, NestJS, Python, HTML, CSS, Vite, REST APIs, Telegram Bot API, Zod · '
@@ -64,7 +64,7 @@ s += [section('Skills'),
 s += [job('Community Manager (Africa)', 'Global crypto exchange', 'December 2024 to present', heading='Professional experience', bullets=[
     'Grew the African community from zero to 25,000+ members in under 12 months; live trading lectures turned 7,000+ members into active futures traders.',
     'Run daily engagement and moderation across channels, and escalate user issues to support before they become complaints.',
-    'Built a Telegram moderation bot in Python and Node.js to replace paid tools; track community KPIs and present weekly reports to management.',
+    'Built a personal Telegram moderation bot in Python and Node.js; track community KPIs and present weekly reports to management.',
     'Host AMAs on X Spaces and Telegram; run KOL partnerships judged on trader sign-ups; sourced and onboarded a licensed Nigerian payments provider.',
     'Write community newsletters and produce campaign visuals for Telegram, X, Instagram and Facebook.']),
       job('Founder and Full-Stack Engineer', 'Korrect Jobs', 'December 2026 to present', [

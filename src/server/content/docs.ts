@@ -15,6 +15,8 @@ const TEST_DATE = '2026-12-10';
 const KPI_DATE = '2026-12-17';
 /** Korrect Jobs case study goes live with the site launch, 18 Dec 2026. */
 const KJOBS_DATE = '2026-12-18';
+/** The guide to slow mobile sites for business owners. */
+const SPEED_DATE = '2027-01-01';
 const DATE = '2026-11-25';
 const OLIST = 'https://olist-bi-shykeys.streamlit.app';
 const OLIST_CODE = 'https://github.com/shykeys-data/olist-ecommerce-bi';
@@ -46,7 +48,7 @@ My current work is live and public: Korrect Cars, a car marketplace for Lagos bu
 
 **Fixes and rescues.** A slow site, a broken form, a site Google can't see. I find the cause, fix it and show you what changed.
 
-**Bots and automations.** I replaced the paid moderation tools in a 25,000-member Telegram group with a free custom bot that removes spam and fake accounts.
+**Bots and automations.** I wrote the requirements for a Telegram moderation bot and built it in Python, then in Node.js. It removes spam and fake accounts with no monthly fee, and I run it as my own tool.
 
 ## Work you can check
 
@@ -125,7 +127,7 @@ I trade spot and futures myself, so I talk to your users as a fellow trader, in 
 
 **Trading education that converts.** Live classes from futures basics to risk management. At Gate.io, monthly classes turned an estimated 2,000 to 3,000 members into active traders; at my current exchange, live lectures turned 7,000+.
 
-**Daily engagement and moderation.** A 7AM market brief every morning, weekly games (quiz polls, Last Commenter, Predict-to-Win), fast replies, and user issues escalated to support before they turn into complaints. I also built a free custom Telegram bot that keeps my current community clear of spam and fake accounts.
+**Daily engagement and moderation.** A 7AM market brief every morning, weekly games (quiz polls, Last Commenter, Predict-to-Win), fast replies, and user issues escalated to support before they turn into complaints. I also built my own Telegram bot that catches spam and fake accounts, and I run it as a personal tool.
 
 **AMAs and X Spaces.** I've hosted 30+ X Spaces for Gate.io, drawing 1,000+ live listeners on international sessions and 200 to 400 on Africa-focused ones.
 
@@ -165,7 +167,7 @@ Telegram, X (Twitter) and X Spaces, Discord, TweetDeck, Instagram, Facebook, Tik
       ],
       [
         'How do you handle scams and fake accounts?',
-        'Clear rules, active moderation and a custom bot that removes spam and fake followers automatically.',
+        'Clear rules, active moderation every day and a moderation bot that catches spam and fake accounts.',
       ],
       [
         'Can you train our team?',
@@ -443,7 +445,7 @@ The admin page has two-factor sign-in with an authenticator app, and the account
 
 ## The bug that cost 22 performance points
 
-The first Google PageSpeed test on mobile gave the homepage 75. The layout shift score was 1.0, where Google wants under 0.1. The cause: the main stylesheet loaded at the end of the page. On a slow phone, the browser painted before the styles arrived, a hidden full-screen block showed for a moment, and the whole page jumped. Moving the stylesheet into the page head took the shift to 0.008 and the score to 97.
+The first Google PageSpeed test on mobile gave the homepage 75. The layout shift score was 1.0, where Google wants under 0.1. The cause: the main stylesheet loaded at the end of the page. On a slow phone, the browser painted before the styles arrived, a hidden full-screen block showed for a moment, and the whole page jumped. Moving the stylesheet into the page head took the shift to 0.008 and the score to 97. If you run a business and want to test your own site, I wrote [a guide to slow mobile websites](/writing/why-is-my-website-slow-on-mobile).
 
 ## What I'd tell a business owner
 
@@ -494,7 +496,7 @@ AMAs on X Spaces and Telegram let members ask a real person about listings, fees
 
 ## 6. Protect the room
 
-A growing crypto group attracts scammers, fake admins and spam bots. I replaced the group's paid moderation tools with a free custom Telegram bot that removes spam and fake accounts, and I escalate user problems to support before they turn into public complaints.
+A growing crypto group attracts scammers, fake admins and spam bots. I set clear rules, moderate every day and escalate user problems to support before they turn into public complaints. I also built my own Telegram bot that catches spam and fake accounts, and I run it as a personal tool.
 
 ## What I'd do first in a new community
 
@@ -851,7 +853,7 @@ Members judge a crypto community by what happens when something goes wrong: a st
 
 ## 7. Spam and scams removed
 
-A growing crypto group attracts fake admins, scam links and spam bots. I replaced the group's paid moderation tools with a free custom Telegram bot, and its logs show how many spam messages and fake accounts it removed each week. A sudden jump usually means a scam wave is starting, and members need a warning pinned.
+A growing crypto group attracts fake admins, scam links and spam bots. Count the spam messages and fake accounts you remove each week. Your moderation bot's log will give you the number. A sudden jump usually means a scam wave is starting, and members need a warning pinned.
 
 ## A weekly report in five lines
 
@@ -966,6 +968,114 @@ Every push to main runs the tests on a real MySQL 8 database, including Playwrig
     },
     related: [{ href: '/full-stack-developer', label: 'See my full-stack work' }],
   },
+  {
+    kind: 'article',
+    slug: 'why-is-my-website-slow-on-mobile',
+    path: '/writing/why-is-my-website-slow-on-mobile',
+    name: 'Why your website is slow on mobile',
+    title: 'Why Is My Website Slow on Mobile? What to Check First',
+    description:
+      'Test your site free, read the report in plain English and see what to fix first. One misplaced file held my own site at 75. Moving it took the score to 97.',
+    eyebrow: 'Website speed',
+    h1: 'Why is my website slow on mobile? How to test it and what to check first',
+    published: SPEED_DATE,
+    updated: SPEED_DATE,
+    body: `Your website is usually slow on mobile for one of four reasons: the images are too big, the page loads too many extra scripts, the server takes too long to answer, or files load in the wrong order. A free Google test tells you which one you have, and it takes about a minute.
+
+My own site had the fourth problem. It scored 75 out of 100 on mobile. I moved one file and it scored 97. If I had paid for a redesign, I could have spent the money and kept the fault.
+
+## How to test your site for free
+
+1. Open [PageSpeed Insights](https://pagespeed.web.dev), Google's free test. You don't need an account.
+2. Paste the address of the page your customers land on first, then press Analyze.
+3. Stay on the Mobile tab. Your desktop score will usually be higher, so don't let it comfort you.
+4. Write down the Performance score, then run the test twice more. Scores move a little each time, so use the middle one.
+5. Test one more page that makes you money, such as a product page or your booking page.
+
+Google calls [90 and above good](https://developers.google.com/speed/docs/insights/v5/about), 50 to 89 needs work, and below 50 is poor. If enough people visit your site, the top of the report also shows how fast it was for real visitors. Trust that part over the score.
+
+## How to read the report
+
+You can ignore most of the report. Three numbers cover what your customer feels.
+
+| In the report | What your customer feels | Google's target |
+| --- | --- | --- |
+| Largest Contentful Paint (LCP) | How long until the main picture or headline shows | 2.5 seconds or less |
+| Interaction to Next Paint (INP) | How long the page takes to react to a tap | 200 milliseconds or less |
+| Cumulative Layout Shift (CLS) | How much the page jumps while it loads | 0.1 or less |
+
+The targets come from [Google's Web Vitals guide](https://web.dev/articles/vitals). INP only appears when Google has enough real visits to your site, so a small site may not see it.
+
+## What a jumping page is
+
+You open a site on your phone and go to tap "Call us". A banner loads above it, everything drops down, and you tap an advert instead. That is layout shift. The page keeps moving after you've started using it.
+
+Google's guide to [layout shift](https://web.dev/articles/optimize-cls) names the usual causes: images with no size set, adverts and embeds that arrive late, and fonts that change the size of the text when they load. In each case the browser didn't know how much space to leave.
+
+## How one file cost my site 22 points
+
+My homepage jumped so badly that Google scored the shift at 1.0, ten times its limit.
+
+The cause was my stylesheet, the file that tells the browser how the page should look. It loaded at the end of the page. On a slow phone, the browser drew the page first and got the styling instructions later. A full-screen block that should have stayed hidden showed for a moment, then everything snapped into place.
+
+I moved the stylesheet into the head, the part of the page a browser reads first. The shift fell from 1.0 to 0.008, and the mobile score went from 75 to 97. I changed no pictures and no text.
+
+The technical version is in [how I built this site](/writing/server-rendered-react-on-shared-hosting).
+
+## What to check first
+
+Match your worst number to the likely cause, then start there.
+
+### The main content appears late (LCP over 2.5 seconds)
+
+- **Big images.** A photo straight from a phone camera can be several megabytes. Resize it to the width it shows at, save it as WebP and compress it.
+- **A slider or video at the top.** Try one still image instead and test again.
+- **A slow server.** If the report says the server was slow to respond, ask your host about caching before you pay for a bigger plan.
+
+### The page reacts slowly to taps (INP over 200 milliseconds)
+
+- **Too many plugins and scripts.** Chat widgets, pop-ups, trackers and old plugins all run on your customer's phone. Remove the ones nobody uses.
+
+### The page jumps (CLS over 0.1)
+
+- **Images with no size.** Ask your developer to set a width and height on every image.
+- **Late banners and adverts.** Leave a space for them before they load.
+- **Styles that load late.** This was mine. Ask whether the main stylesheet loads in the page head.
+
+Change one thing, test again, and keep a note of the score. If you change five things in one go, you won't know which one worked.
+
+## What to ask your developer
+
+Send them the link to your report with these four questions:
+
+1. Which of the three numbers is failing, and on which pages?
+2. What is causing it?
+3. What will you change, and what do you expect the number to be afterwards?
+4. Will you send me the same test before and after?
+
+If the answer to all four is "you need a new website", get a second opinion. A redesign can carry the same fault across.`,
+    faq: [
+      [
+        'What is a good PageSpeed score on mobile?',
+        'Google counts 90 and above as good, 50 to 89 as needing improvement and below 50 as poor. If your report shows data from real visitors, look at that first.',
+      ],
+      [
+        'Why is my website fast on desktop but slow on mobile?',
+        'Phones have slower processors and often a weaker connection. The same images and scripts that a laptop handles easily take longer on a phone.',
+      ],
+      [
+        'Do I need a new website to fix a slow one?',
+        'Often you do not. Test it first and find the cause. My score went from 75 to 97 after I moved one file.',
+      ],
+    ],
+    cta: {
+      title: 'Not sure what your report means?',
+      body: "Send me your web address. I'll run the test, tell you what is slowing the site down and what I'd fix first, within 5 working days.",
+      href: '/contact',
+      label: 'Send me your website',
+    },
+    related: [{ href: '/full-stack-developer', label: 'See my full-stack work' }],
+  },
 ];
 
 /**
@@ -976,7 +1086,7 @@ const READ_NEXT: Record<string, [string, string, string]> = {
   'full-stack-developer': [
     'rebuilding-korrect-cars-wordpress-to-node',
     'building-korrect-jobs',
-    'how-i-test-a-live-car-marketplace',
+    'why-is-my-website-slow-on-mobile',
   ],
   'web3-community-manager': [
     'growing-a-crypto-community-in-africa',
@@ -995,8 +1105,8 @@ const READ_NEXT: Record<string, [string, string, string]> = {
     'server-rendered-react-on-shared-hosting',
   ],
   'server-rendered-react-on-shared-hosting': [
+    'why-is-my-website-slow-on-mobile',
     'building-korrect-jobs',
-    'rebuilding-korrect-cars-wordpress-to-node',
     'how-i-test-a-live-car-marketplace',
   ],
   'how-i-test-a-live-car-marketplace': [
@@ -1027,7 +1137,12 @@ const READ_NEXT: Record<string, [string, string, string]> = {
   'late-deliveries-and-repeat-customers': [
     'growth-without-reach',
     'crypto-community-kpis',
-    'building-korrect-jobs',
+    'why-is-my-website-slow-on-mobile',
+  ],
+  'why-is-my-website-slow-on-mobile': [
+    'server-rendered-react-on-shared-hosting',
+    'rebuilding-korrect-cars-wordpress-to-node',
+    'how-i-test-a-live-car-marketplace',
   ],
   'growth-without-reach': [
     'late-deliveries-and-repeat-customers',

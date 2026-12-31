@@ -22,6 +22,7 @@ PAGES = {
     'growth-without-reach': ('Growth Without Reach', 'Five African economies, 2020 to 2024'),
     'crypto-community-kpis': ('Crypto community KPIs', 'What to track beyond member count'),
     'building-korrect-jobs': ('Building Korrect Jobs', 'Jobs people in Africa can apply for'),
+    'why-is-my-website-slow-on-mobile': ('Why is my website slow on mobile?', 'Test it free and see what to fix first'),
     'how-i-test-a-live-car-marketplace': ('How I Test a Live Marketplace', '96 API tests, Playwright and Docker'),
 }
 
